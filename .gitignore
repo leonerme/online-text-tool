@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build & pre-render artifacts (Cloudflare Pages runs `npm run build` automatically)
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# Vite & editor caches
+.vite/
+.DS_Store
+Thumbs.db
+
+# Local environment secrets
+.env
+.env.*
+!.env.example

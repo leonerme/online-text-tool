@@ -1,0 +1,8 @@
+# Redirect non-trailing-slash info routes cleanly to canonical trailing-slash URLs
+/online-text-tools /online-text-tools/ 301
+/online-notepad /online-notepad/ 301
+/sitemap /sitemap/ 301
+/apps /apps/ 301
+/about /about/ 301
+/privacy /privacy/ 301
+/terms /terms/ 301
