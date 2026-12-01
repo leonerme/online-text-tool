@@ -74,15 +74,31 @@ ${entries}
 `;
 }
 
+async function findEntryServerFile(dir) {
+  const entries = await fs.readdir(dir, { withFileTypes: true });
+  for (const entry of entries) {
+    const full = path.join(dir, entry.name);
+    if (entry.isFile() && /^entry-server.*\.(mjs|js)$/.test(entry.name)) {
+      return full;
+    }
+  }
+  for (const entry of entries) {
+    if (entry.isDirectory()) {
+      const nested = await findEntryServerFile(path.join(dir, entry.name));
+      if (nested) return nested;
+    }
+  }
+  return null;
+}
+
 async function main() {
   const templateHtml = await fs.readFile(path.join(DIST_DIR, 'index.html'), 'utf8');
-  const ssrFiles = await fs.readdir(SSR_DIR);
-  const entryFile = ssrFiles.find((f) => f.startsWith('entry-server.') && /\.(mjs|js)$/.test(f));
-  if (!entryFile) {
+  const entryPath = await findEntryServerFile(SSR_DIR);
+  if (!entryPath) {
     throw new Error(`Could not find built SSR bundle in ${SSR_DIR}`);
   }
 
-  const ssrModule = await import(pathToFileURL(path.join(SSR_DIR, entryFile)).href);
+  const ssrModule = await import(pathToFileURL(entryPath).href);
   const routes = ssrModule.getAllPrerenderRoutes();
 
   const headRegex = /<!--ott-seo-head-->[\s\S]*?<!--\/ott-seo-head-->/;
