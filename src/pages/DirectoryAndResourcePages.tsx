@@ -217,6 +217,7 @@ export const ResourceInfoPage: React.FC<{ page: 'apps' | 'about' | 'privacy' | '
       body: [
         'Online Text Tool (onlinetexttool.net) performs text transformations, code formatting, password and UUID generation, diffing, QR rendering, and PDF/DOCX conversion locally inside your browser memory.',
         'We do not store, log, or transmit your pasted text inputs to backend servers. Optional preferences — including Dark/Light theme, selected interface language, favorite Unicode font IDs, custom Sentence Case terms, and Online Notepad drafts — are saved strictly in your browser localStorage and can be cleared anytime.',
+        'We use Google Analytics (GA4) to measure aggregate traffic and page visits; the text you paste, generate, or convert inside tools is never transmitted to analytics.',
         'When using Image to Text OCR, compressed Tesseract language model files are fetched on demand in your browser; your images themselves remain strictly on-device.',
         `For privacy inquiries regarding onlinetexttool.net, contact ${SITE_CONTACT_EMAIL}.`,
       ],
