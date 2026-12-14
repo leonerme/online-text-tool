@@ -378,6 +378,33 @@ button {
   box-shadow: var(--shadow-sm);
 }
 
+.extension-privacy {
+  max-width: 48rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+.extension-privacy .editor-shell {
+  padding: clamp(18px, 4vw, 36px);
+  line-height: 1.7;
+}
+
+.extension-privacy .policy-date {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  margin-top: 0;
+}
+
+.extension-privacy h2 {
+  font-size: 1.2rem;
+  margin-top: 1.65em;
+}
+
+.extension-privacy .editor-shell a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .main-textarea,
 .tool-textarea,
 .tool-input,

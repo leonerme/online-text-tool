@@ -43,6 +43,12 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://onlinetexttool.net/extension-privacy-policy/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://onlinetexttool.net/terms/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>

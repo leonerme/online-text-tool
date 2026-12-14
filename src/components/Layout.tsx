@@ -11,6 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { EXTENSION_PRIVACY_PATH } from '../config/site';
 import { LOCALE_LIST, LocaleCode } from '../data/locales';
 import { TOOLS_BY_CATEGORY, TOOLS_REGISTRY, TOOL_CATEGORIES, ToolCategory } from '../data/toolsRegistry';
 
@@ -40,6 +41,7 @@ const RESOURCE_LINKS = [
   { label: 'Workspace & Shortcuts Guide', to: '/apps/' },
   { label: 'About Online Text Tool', to: '/about/' },
   { label: 'Privacy Policy', to: '/privacy/' },
+  { label: 'Extension Privacy Policy', to: EXTENSION_PRIVACY_PATH },
   { label: 'Terms of Service', to: '/terms/' },
 ];
 
@@ -358,6 +360,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               <Link to="/apps/">Guide &amp; Shortcuts</Link>
               <Link to="/about/">About</Link>
               <Link to="/privacy/">Privacy Policy</Link>
+              <Link to={EXTENSION_PRIVACY_PATH}>Extension Privacy Policy</Link>
               <Link to="/terms/">Terms of Service</Link>
             </div>
           </div>

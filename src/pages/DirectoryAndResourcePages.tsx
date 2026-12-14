@@ -7,7 +7,7 @@ import {
   TOOL_CATEGORIES,
   ToolCategory,
 } from '../data/toolsRegistry';
-import { SITE_CONTACT_EMAIL } from '../config/site';
+import { EXTENSION_PRIVACY_PATH, SITE_CONTACT_EMAIL } from '../config/site';
 import { useApp } from '../context/AppContext';
 import { ActionToolbar } from '../components/ActionToolbar';
 import { ToolHeader } from '../components/ToolHeader';
@@ -124,6 +124,7 @@ export const SiteMapPage: React.FC = () => (
           <li><Link to="/apps/">Guide &amp; Shortcuts</Link></li>
           <li><Link to="/about/">About Online Text Tool</Link></li>
           <li><Link to="/privacy/">Privacy Policy</Link></li>
+          <li><Link to={EXTENSION_PRIVACY_PATH}>Extension Privacy Policy</Link></li>
           <li><Link to="/terms/">Terms of Service</Link></li>
         </ul>
       </div>
@@ -238,6 +239,14 @@ export const ResourceInfoPage: React.FC<{ page: 'apps' | 'about' | 'privacy' | '
     <div>
       <ToolHeader title={info.title} description={info.desc} />
       <div className="editor-shell">
+        {page === 'privacy' && (
+          <p>
+            This policy covers the website. For the Chrome extension, read the{' '}
+            <Link to={EXTENSION_PRIVACY_PATH} style={{ textDecoration: 'underline' }}>
+              Extension Privacy Policy
+            </Link>.
+          </p>
+        )}
         {info.body.map((p, i) => (
           <p key={i} style={{ marginTop: i === 0 ? 0 : 12 }}>
             {p}

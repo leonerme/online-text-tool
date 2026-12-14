@@ -6,6 +6,10 @@ export const SITE_DEFAULT_DESCRIPTION =
   'Transform capitalization, clean messy drafts, format code, generate Unicode fonts, build QR codes, and compare text privately in your browser on Online Text Tool.';
 export const SITE_OG_IMAGE = `${SITE_ORIGIN}/og-image.png`;
 export const SITE_CONTACT_EMAIL = 'support@onlinetexttool.net';
+export const EXTENSION_PRIVACY_PATH = '/extension-privacy-policy/';
+export const EXTENSION_PRIVACY_TITLE = 'Chrome Extension Privacy Policy';
+export const EXTENSION_PRIVACY_DESCRIPTION =
+  'How the Online Text Tool Chrome extension handles selected text, clipboard contents and settings on your device.';
 
 export const CORE_SITE_ROUTES: Array<{
   path: string;
@@ -63,6 +67,13 @@ export const CORE_SITE_ROUTES: Array<{
     title: 'Privacy Policy — Online Text Tool',
     description:
       'How Online Text Tool (onlinetexttool.net) handles text inputs, local file conversions, and browser storage.',
+    priority: '0.4',
+    changefreq: 'monthly',
+  },
+  {
+    path: EXTENSION_PRIVACY_PATH,
+    title: `${EXTENSION_PRIVACY_TITLE} — ${SITE_NAME}`,
+    description: EXTENSION_PRIVACY_DESCRIPTION,
     priority: '0.4',
     changefreq: 'monthly',
   },
