@@ -55,14 +55,11 @@ function buildSeoHead(meta) {
     .join('\n');
 }
 
-function buildSitemapXml(routes, lastmod) {
+function buildSitemapXml(routes) {
   const entries = routes
     .map(
       (r) => `  <url>
     <loc>${escapeHtmlText(r.canonicalUrl)}</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>${r.changefreq}</changefreq>
-    <priority>${r.priority}</priority>
   </url>`
     )
     .join('\n');
@@ -127,8 +124,16 @@ async function main() {
     await fs.writeFile(fullOutPath, renderedHtml, 'utf8');
   }
 
-  const todayIso = new Date().toISOString().slice(0, 10);
-  const sitemapXml = buildSitemapXml(routes, todayIso);
+  const canonicalUrls = routes.map((route) => route.canonicalUrl);
+  if (new Set(canonicalUrls).size !== canonicalUrls.length) {
+    throw new Error('Duplicate canonical URL in prerender routes');
+  }
+  for (const route of routes) {
+    if (route.canonicalUrl !== `https://onlinetexttool.net${route.path}`) {
+      throw new Error(`Inconsistent canonical for ${route.path}`);
+    }
+  }
+  const sitemapXml = buildSitemapXml(routes);
   await fs.writeFile(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
   await fs.writeFile(path.join(PUBLIC_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
 

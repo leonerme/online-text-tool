@@ -12,6 +12,7 @@ import {
   convertUpperCase,
 } from '../utils/caseConverters';
 import { usePageMeta } from '../utils/documentMeta';
+import { trackToolEvent } from '../utils/analytics';
 import { TOOLS_REGISTRY, TOOL_CATEGORIES } from '../data/toolsRegistry';
 import { ActionToolbar } from '../components/ActionToolbar';
 
@@ -189,7 +190,11 @@ export const HomePage: React.FC = () => {
               id={btn.id}
               type="button"
               className="btn-case"
-              onClick={btn.onClick}
+              onClick={() => {
+                if (!content.trim()) return;
+                btn.onClick();
+                trackToolEvent('text_converted', btn.id);
+              }}
             >
               <span className={`case-badge ${btn.badgeClass}`} aria-hidden="true">
                 {btn.badge}

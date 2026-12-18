@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { trackToolEvent } from '../utils/analytics';
 import { LOCALES, LocaleCode, LocaleInfo } from '../data/locales';
 
 interface ToastItem {
@@ -135,6 +136,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
       try {
         await navigator.clipboard.writeText(text);
+        trackToolEvent('text_copied');
         showToast(label);
       } catch {
         const ta = document.createElement('textarea');
@@ -143,9 +145,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showToast(label);
+        let copied = false;
+        try {
+          copied = document.execCommand('copy');
+        } finally {
+          document.body.removeChild(ta);
+        }
+        if (copied) {
+          trackToolEvent('text_copied');
+          showToast(label);
+        } else {
+          showToast('Could not copy text');
+        }
       }
     },
     [showToast]
@@ -166,6 +177,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
+      trackToolEvent('file_downloaded');
       showToast(`Downloaded ${filename}`);
     },
     [showToast]
