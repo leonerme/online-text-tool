@@ -3,13 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-V69G6N8C3X"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-V69G6N8C3X');
+    <!-- Keep preview builds and local development out of production Analytics. -->
+    <script id="ott-analytics">
+      (function () {
+        if (window.location.origin !== 'https://onlinetexttool.net') return;
+        const id = 'G-V69G6N8C3X';
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', id);
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+        document.head.appendChild(tag);
+      })();
     </script>
     <!--ott-seo-head-->
     <title>Online Text Tool - Instant Case Converter</title>
