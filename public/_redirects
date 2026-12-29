@@ -103,3 +103,17 @@
 /tools/inverted-case/ /inverse-case-converter/ 301
 /tools/word-counter /online-sentence-counter/ 301
 /tools/word-counter/ /online-sentence-counter/ 301
+
+# Legacy tool aliases with equivalent current pages
+/tools/upside-down /upside-down-text-generator/ 301
+/tools/upside-down/ /upside-down-text-generator/ 301
+/tools/csv-json-converter /csv-to-json/ 301
+/tools/csv-json-converter/ /csv-to-json/ 301
+/tools/sort-lines /sort-alphabetically/ 301
+/tools/sort-lines/ /sort-alphabetically/ 301
+/tools/mirror-text /mirror-text-generator/ 301
+/tools/mirror-text/ /mirror-text-generator/ 301
+/tools/random-password /strong-password-generator/ 301
+/tools/random-password/ /strong-password-generator/ 301
+/tools/instagram-fonts /instagram-fonts/ 301
+/tools/instagram-fonts/ /instagram-fonts/ 301
