@@ -17,6 +17,8 @@ interface DualPaneToolProps<D extends string = string> {
   directions?: [DirectionOption<D>, DirectionOption<D>];
   defaultDirection?: D;
   initialInput?: string;
+  /** One activation per non-empty edit session, never on render or every keystroke. */
+  onStart?: () => void;
   monoInput?: boolean;
   monoOutput?: boolean;
   downloadFilename?: string;
@@ -36,6 +38,7 @@ export function DualPaneTool<D extends string = string>({
   directions,
   defaultDirection,
   initialInput = '',
+  onStart,
   monoInput = false,
   monoOutput = false,
   downloadFilename,
@@ -115,7 +118,12 @@ export function DualPaneTool<D extends string = string>({
               className={`tool-textarea ${monoInput ? 'mono-textarea' : ''}`}
               placeholder={activeDir?.inputPlaceholder ?? 'Type or paste your content here'}
               value={input}
-              onChange={(e) => setInput(e.target.value)}
+              aria-label={inputLabel}
+              onChange={(e) => {
+                const next = e.target.value;
+                setInput(next);
+                if (onStart && !input.trim() && next.trim()) onStart();
+              }}
             />
           </div>
 
@@ -126,6 +134,7 @@ export function DualPaneTool<D extends string = string>({
             <textarea
               className={`tool-textarea ${monoOutput ? 'mono-textarea' : ''}`}
               placeholder={activeDir?.outputPlaceholder ?? 'Converted output appears here'}
+              aria-label={outputLabel}
               value={output}
               readOnly
             />

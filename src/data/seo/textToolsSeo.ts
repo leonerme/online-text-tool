@@ -222,15 +222,15 @@ export const TEXT_TOOLS_SEO: Record<string, ToolSeoDetail> = {
   },
 
   'compare-two-lists': {
-    seoTitle: 'Compare Two Lists (Diff, Intersection & Unique) — Online Text Tool',
+    seoTitle: 'Compare Two Lists Online – Find Matches and Differences',
     metaDescription:
-      'Cross-check two line-separated lists to find items only in List A, only in List B, shared by both lists, or combined unique entries on Online Text Tool.',
+      'Paste two lists or Excel columns to find matching items, missing rows and unique entries. Ignore case or extra spaces, then copy or save each result.',
     keywords: ['compare two lists', 'list diff tool', 'find common items in two lists', 'list intersection'],
     introCopy:
-      'Instantly compare two lists line by line and inspect four separate outputs: unique to List A, unique to List B, shared matches (intersection), and merged unique entries (union).',
-    editorialRootHeading: 'List Comparison & Set Operations Guide',
+      'Paste one item per line in each box. See what appears only in A, only in B or in both, and get a combined list without duplicates.',
+    editorialRootHeading: 'How to find missing items between two lists',
     editorialSummary:
-      'Whether you are reconciling subscriber emails, auditing SEO keyword lists, comparing inventory SKUs, or spotting differences between two roster spreadsheets, manual visual scanning misses duplicates and subtle whitespace mismatches. Online Text Tool computes all four set views simultaneously.',
+      'Suppose List A holds the SKUs you ordered and List B holds the SKUs you received. Only in List A shows missing products. Only in List B shows unexpected ones. Each SKU appears once, so compare quantities separately.',
     sections: [
       {
         heading: 'How to Compare Two Lists',
@@ -257,16 +257,20 @@ export const TEXT_TOOLS_SEO: Record<string, ToolSeoDetail> = {
       },
     ],
     referenceTable: {
-      caption: 'Set Comparison Example (List A: Apple, Banana, Cherry | List B: Banana, Date)',
+      caption: 'Results for the two sample lists above',
       headers: ['Result Panel', 'Output Items', 'Set Meaning'],
       rows: [
         { cells: ['Only in List A', 'Apple, Cherry', 'Items exclusive to A'] },
-        { cells: ['Only in List B', 'Date', 'Items exclusive to B'] },
-        { cells: ['In Both Lists', 'Banana', 'Intersection (A ∩ B)'] },
-        { cells: ['Combined Unique', 'Apple, Banana, Cherry, Date', 'Deduplicated Union (A ∪ B)'] },
+        { cells: ['Only in List B', 'Elderberry, Fig', 'Items exclusive to B'] },
+        { cells: ['In Both Lists', 'Banana, Date', 'Intersection (A ∩ B)'] },
+        { cells: ['Combined Unique', 'Apple, Banana, Cherry, Date, Elderberry, Fig', 'Deduplicated Union (A ∪ B)'] },
       ],
     },
     faqs: [
+      {
+        q: 'How do I compare two Excel columns without a formula?',
+        a: 'Copy the first column without its header into List A and the second into List B. Check In Both Lists for matches, even when the rows are in a different order.',
+      },
       {
         q: 'Does Compare Two Lists remove duplicates inside List A itself?',
         a: 'Yes. Each list is deduplicated while preserving the first occurrence order so set counts reflect unique items.',
@@ -285,7 +289,7 @@ export const TEXT_TOOLS_SEO: Record<string, ToolSeoDetail> = {
       { label: 'Duplicate Line Remover', to: '/duplicate-line-remover/' },
       { label: 'Sort Words Alphabetically', to: '/sort-alphabetically/' },
     ],
-    lastUpdated: 'November 2026',
+    lastUpdated: 'December 2026',
   },
 
   'copy-and-paste-symbols': {

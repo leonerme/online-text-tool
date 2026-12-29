@@ -1,9 +1,11 @@
+import { TOOLS_REGISTRY } from '../data/toolsRegistry';
+
 export const SITE_ORIGIN = 'https://onlinetexttool.net';
 export const SITE_NAME = 'Online Text Tool';
-export const SITE_TAGLINE = 'Instant Case Converter & 115 Text, Code & Font Utilities';
-export const SITE_DEFAULT_TITLE = `${SITE_NAME} — ${SITE_TAGLINE}`;
+export const SITE_TAGLINE = 'Case Converter Online – 7 Text Case Options';
+export const SITE_DEFAULT_TITLE = `${SITE_TAGLINE} | ${SITE_NAME}`;
 export const SITE_DEFAULT_DESCRIPTION =
-  'Transform capitalization, clean messy drafts, format code, generate Unicode fonts, build QR codes, and compare text privately in your browser on Online Text Tool.';
+  'Switch between uppercase, lowercase, sentence case, title case and three other styles. Check word and character counts, then copy or download your text.';
 export const SITE_OG_IMAGE = `${SITE_ORIGIN}/og-image.png`;
 export const SITE_CONTACT_EMAIL = 'support@onlinetexttool.net';
 export const EXTENSION_PRIVACY_PATH = '/extension-privacy-policy/';
@@ -27,7 +29,7 @@ export const CORE_SITE_ROUTES: Array<{
   },
   {
     path: '/online-text-tools/',
-    title: 'All 115 Text, Code & Font Tools — Online Text Tool',
+    title: `All ${TOOLS_REGISTRY.length} Text, Code & Font Tools — Online Text Tool`,
     description:
       'Browse every browser-based text editor, code formatter, Unicode font generator, and random generator in Online Text Tool.',
     priority: '0.9',
@@ -43,7 +45,7 @@ export const CORE_SITE_ROUTES: Array<{
   {
     path: '/sitemap/',
     title: 'Site Map — Online Text Tool',
-    description: 'Full directory of Online Text Tool pages and all 115 specialized utilities.',
+    description: `Full directory of Online Text Tool pages and all ${TOOLS_REGISTRY.length} specialized utilities.`,
     priority: '0.6',
     changefreq: 'weekly',
   },
@@ -58,7 +60,7 @@ export const CORE_SITE_ROUTES: Array<{
     path: '/about/',
     title: 'About Online Text Tool',
     description:
-      'An independent, privacy-first suite of 115 writing, formatting, developer, Unicode font, and generator utilities on onlinetexttool.net.',
+      `An independent, privacy-first suite of ${TOOLS_REGISTRY.length} writing, formatting, developer, Unicode font, and generator utilities on onlinetexttool.net.`,
     priority: '0.5',
     changefreq: 'monthly',
   },

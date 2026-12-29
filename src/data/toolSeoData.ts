@@ -1,3 +1,4 @@
+import { CASE_TOOLS_SEO } from './seo/caseToolsSeo';
 import { TOOLS_REGISTRY, ToolMeta } from './toolsRegistry';
 import { TEXT_TOOLS_SEO } from './seo/textToolsSeo';
 import { CODE_DATA_SEO } from './seo/codeDataSeo';
@@ -672,6 +673,7 @@ export function getRelatedTools(tool: ToolMeta, limit = 6): ToolMeta[] {
 export const TOOL_SEO_DETAILS: Record<string, ToolSeoDetail> = {
   ...FLAGSHIP_TOOL_SEO_DETAILS,
   ...TEXT_TOOLS_SEO,
+  ...CASE_TOOLS_SEO,
   ...CODE_DATA_SEO,
   ...FONT_STYLES_SEO,
   ...RANDOM_GENERATORS_SEO,

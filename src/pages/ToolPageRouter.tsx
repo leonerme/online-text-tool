@@ -2,6 +2,9 @@ import React, { Suspense, lazy } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { TOOLS_BY_SLUG, ToolMeta } from '../data/toolsRegistry';
 import { usePageMeta } from '../utils/documentMeta';
+import { DualPaneTool } from '../components/DualPaneTool';
+import { convertUpperCase, convertLowerCase, convertCapitalizedCase, convertInverseCase } from '../utils/caseConverters';
+import { trackToolEvent } from '../utils/analytics';
 import { CodeFormatterTool } from '../components/CodeFormatterTool';
 import { FontStyleTool } from '../components/FontStyleTool';
 import { ToolHeader } from '../components/ToolHeader';
@@ -90,9 +93,31 @@ const AsciiArtTool = lazy(() =>
   import('../components/tools/AsciiAndBigTextTools').then((m) => ({ default: m.AsciiArtTool }))
 );
 
+const caseTools = {
+  'uppercase-converter': { convert: convertUpperCase, mode: 'upper', label: 'Uppercase' },
+  'lowercase-converter': { convert: convertLowerCase, mode: 'lower', label: 'Lowercase' },
+  'capitalized-case-converter': { convert: convertCapitalizedCase, mode: 'capitalized', label: 'Capitalized Words' },
+  'inverse-case-converter': { convert: convertInverseCase, mode: 'inverse', label: 'Inverse Case' },
+};
+
 function renderTool(tool: ToolMeta): React.ReactElement {
   switch (tool.id) {
-    // Text Tools (36)
+    // Text Tools (40)
+    case 'uppercase-converter':
+    case 'lowercase-converter':
+    case 'capitalized-case-converter':
+    case 'inverse-case-converter': {
+      const { convert, mode, label } = caseTools[tool.id];
+      return (
+        <DualPaneTool
+          key={tool.id}
+          tool={tool}
+          convert={convert}
+          outputLabel={label}
+          onStart={() => trackToolEvent('text_converted', mode)}
+        />
+      );
+    }
     case 'apa-citation-generator':
       return <ApaCitationTool tool={tool} />;
     case 'ascii-art-generator':

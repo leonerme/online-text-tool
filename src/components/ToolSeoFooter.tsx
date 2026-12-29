@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Copy } from 'lucide-react';
-import { ToolMeta } from '../data/toolsRegistry';
+import { ToolMeta, TOOLS_REGISTRY } from '../data/toolsRegistry';
 import { TOOL_SEO_DETAILS, getRelatedTools } from '../data/toolSeoData';
 import { useApp } from '../context/AppContext';
 
@@ -195,7 +195,7 @@ export const ToolSeoFooter: React.FC<{ tool: ToolMeta }> = ({ tool }) => {
               className="action-btn"
               style={{ height: 32, fontSize: '0.82rem' }}
             >
-              All 115 Tools
+              All {TOOLS_REGISTRY.length} Tools
             </Link>
           </div>
         </div>

@@ -29,9 +29,9 @@ function mount(element: React.ReactElement) {
 }
 
 describe('Registry & UI Rendering', () => {
-  it('contains all 115 Online Text Tool utilities across 4 categories with unique SEO guides', () => {
-    expect(TOOLS_REGISTRY).toHaveLength(115);
-    expect(TOOLS_BY_CATEGORY['Text Tools']).toHaveLength(36);
+  it('contains all 119 Online Text Tool utilities across 4 categories with unique SEO guides', () => {
+    expect(TOOLS_REGISTRY).toHaveLength(119);
+    expect(TOOLS_BY_CATEGORY['Text Tools']).toHaveLength(40);
     expect(TOOLS_BY_CATEGORY['Code & Data']).toHaveLength(37);
     expect(TOOLS_BY_CATEGORY['Font Styles']).toHaveLength(32);
     expect(TOOLS_BY_CATEGORY['Random Generators']).toHaveLength(10);
@@ -141,7 +141,7 @@ describe('Registry & UI Rendering', () => {
     unmount();
   });
 
-  it('resolves EVERY registered tool slug (all 115, including lazy routes) without 404', async () => {
+  it('resolves EVERY registered tool slug (all 119, including lazy routes) without 404', async () => {
     for (const tool of TOOLS_REGISTRY) {
       const { container, unmount } = mount(
         <AppProvider>
