@@ -7,6 +7,8 @@
     <script id="ott-analytics">
       (function () {
         if (window.location.origin !== 'https://onlinetexttool.net') return;
+        // Keep Search for Agents indexing the site without counting its renders as visits.
+        if (/^Cloudflare-AI-Search-External(?:[\s/]|$)/i.test(window.navigator?.userAgent || '')) return;
         const id = 'G-V69G6N8C3X';
         window.dataLayer = window.dataLayer || [];
         window.gtag = function () { window.dataLayer.push(arguments); };

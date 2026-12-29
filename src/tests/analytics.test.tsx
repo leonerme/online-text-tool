@@ -17,9 +17,9 @@ afterEach(() => {
 });
 
 // Exercise the actual bootstrap against a detached document, without loading Google.
-function bootstrap(origin: string) {
+function bootstrap(origin: string, userAgent = 'Mozilla/5.0') {
   const doc = new DOMParser().parseFromString(template, 'text/html');
-  const target = { location: { origin }, dataLayer: [] as IArguments[] };
+  const target = { location: { origin }, navigator: { userAgent }, dataLayer: [] as IArguments[] };
   const script = doc.querySelector('#ott-analytics')!;
   new Function('window', 'document', script.textContent!)(target, doc);
   return {
@@ -34,6 +34,20 @@ it('initializes one tag and one production configuration', () => {
   expect(tags[0].getAttribute('src')).toBe('https://www.googletagmanager.com/gtag/js?id=G-V69G6N8C3X');
   expect(calls).toEqual([['js', expect.any(Date)], ['config', 'G-V69G6N8C3X']]);
 });
+
+it.each([
+  'Cloudflare-AI-Search-External (https://developers.cloudflare.com/ai-search; ai-search@cloudflare.com)',
+  'Cloudflare-AI-Search-External',
+  'Cloudflare-AI-Search-External/1.0',
+])('skips the Google tag and queue for %s', userAgent => {
+  expect(bootstrap(SITE_ORIGIN, userAgent)).toEqual({ tags: [], calls: [] });
+});
+
+it.each(['', 'Cloudflare-AI-Search-Externality', 'Mozilla/5.0 (Linux; Android 14)'])(
+  'keeps production analytics for other clients including "%s"', userAgent => {
+    expect(bootstrap(SITE_ORIGIN, userAgent).tags).toHaveLength(1);
+  }
+);
 
 it.each(['http://localhost:5173', 'https://preview.example.workers.dev', 'https://onlinetexttool.net.example.org'])(
   'skips both the tag and custom events on %s', origin => {
