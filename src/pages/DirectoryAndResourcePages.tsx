@@ -198,14 +198,14 @@ export const ResourceInfoPage: React.FC<{ page: 'apps' | 'about' | 'privacy' | '
       title: 'Workspace Guide & Keyboard Shortcuts',
       desc: 'Tips for getting the most out of Online Text Tool across desktop and mobile browsers.',
       body: [
-        'Online Text Tool runs all 115 utilities directly in modern browsers with no sign-up or installation required.',
+        `Online Text Tool runs all ${TOOLS_REGISTRY.length} utilities directly in modern browsers with no sign-up or installation required.`,
         'Press Ctrl+K (or Cmd+K on macOS) from any page to open the instant tool launcher and search by tool name or capability.',
         'Customize Sentence Case proper-noun preservation via the Settings button on the Case Converter toolbar, and pin frequently used Unicode fonts using the heart icon on any style card.',
       ],
     },
     about: {
       title: 'About Online Text Tool',
-      desc: 'An independent, privacy-first suite of 115 writing, formatting, developer, Unicode font, and generator utilities on onlinetexttool.net.',
+      desc: `An independent, privacy-first suite of ${TOOLS_REGISTRY.length} writing, formatting, developer, Unicode font, and generator utilities on onlinetexttool.net.`,
       body: [
         'Online Text Tool (onlinetexttool.net) brings everyday writing cleanup, developer formatters, data converters, Unicode typography, and cryptographically random generators together in one fast web workspace.',
         'Key capabilities include Sentence Case with customizable proper-noun rules, 8 Title Case editorial style guides (AP, APA, Chicago, MLA, AMA, NYT, Wikipedia, Bluebook), 65+ Unicode font styles, Prettier-backed code formatters, SVG/PNG QR Code and Word Cloud builders, side-by-side text diffing, and client-side PDF/DOCX/OCR extraction.',
@@ -281,7 +281,7 @@ export const ResourceInfoPage: React.FC<{ page: 'apps' | 'about' | 'privacy' | '
             Morse Code Translator
           </Link>
           <Link to="/online-text-tools/" className="action-btn" style={{ height: 34, fontSize: '0.84rem' }}>
-            All 115 Tools
+            All {TOOLS_REGISTRY.length} Tools
           </Link>
           <Link to="/sitemap/" className="action-btn" style={{ height: 34, fontSize: '0.84rem' }}>
             Site Map

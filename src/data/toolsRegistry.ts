@@ -22,7 +22,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
 ];
 
 export const TOOLS_REGISTRY: ToolMeta[] = [
-  // ==================== TEXT TOOLS (36) ====================
+  // ==================== TEXT TOOLS (40) ====================
   {
     id: 'apa-citation-generator',
     slug: '/apa-citation-generator/',
@@ -314,6 +314,38 @@ export const TOOLS_REGISTRY: ToolMeta[] = [
     keywords: ['word frequency', 'count', 'occurrences', 'density'],
   },
 
+  {
+    id: 'uppercase-converter',
+    slug: '/uppercase-converter/',
+    name: 'Uppercase Converter',
+    category: 'Text Tools',
+    description: 'Make every letter uppercase while keeping numbers, symbols and line breaks.',
+    keywords: ['case', 'upper case', 'uppercase', 'all caps'],
+  },
+  {
+    id: 'lowercase-converter',
+    slug: '/lowercase-converter/',
+    name: 'Lowercase Converter',
+    category: 'Text Tools',
+    description: 'Change all caps or mixed text to lowercase in a live preview.',
+    keywords: ['case', 'lower case', 'lowercase', 'small letters'],
+  },
+  {
+    id: 'capitalized-case-converter',
+    slug: '/capitalized-case-converter/',
+    name: 'Capitalize Each Word',
+    category: 'Text Tools',
+    description: 'Capitalize the first letter of each word, including short words in names and labels.',
+    keywords: ['case', 'capitalized', 'capitalize', 'capitalize each word'],
+  },
+  {
+    id: 'inverse-case-converter',
+    slug: '/inverse-case-converter/',
+    name: 'Inverse Case Converter',
+    category: 'Text Tools',
+    description: 'Swap uppercase and lowercase letters to repair text typed with Caps Lock reversed.',
+    keywords: ['case', 'inverse', 'inverted case', 'swap case'],
+  },
   // ==================== CODE & DATA (37) ====================
   {
     id: 'a1z26-cipher',

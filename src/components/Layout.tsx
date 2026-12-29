@@ -35,7 +35,7 @@ const BrandLogo: React.FC = () => (
 );
 
 const RESOURCE_LINKS = [
-  { label: 'All 115+ Online Tools', to: '/online-text-tools/' },
+  { label: 'All Online Tools', to: '/online-text-tools/' },
   { label: 'Online Notepad', to: '/online-notepad/' },
   { label: 'Site Map', to: '/sitemap/' },
   { label: 'Workspace & Shortcuts Guide', to: '/apps/' },
@@ -316,7 +316,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 </details>
               ))}
               <Link to="/online-text-tools/" className="mega-item" style={{ fontWeight: 700 }}>
-                <span>Browse All 115 Tools</span>
+                <span>Browse All {TOOLS_REGISTRY.length} Tools</span>
               </Link>
             </div>
           </div>

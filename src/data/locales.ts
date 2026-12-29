@@ -50,9 +50,9 @@ export const LOCALES: Record<LocaleCode, LocaleInfo> = {
   en: {
     code: 'en',
     name: 'English',
-    heroTitle: 'Reformat capitalization and clean up your writing in one click.',
+    heroTitle: 'Free Online Case Converter',
     heroLabel:
-      'Paste or type any draft below to transform capitalization, fix accidental caps, or explore 115 browser-based text, code, font, and data tools.',
+      'Paste your text, choose one of seven case styles, then copy or download the result. Your text stays in this browser.',
     placeholder: 'Paste or type your text here to get started...',
     charCount: 'Character Count',
     wordCount: 'Word Count',
@@ -63,7 +63,7 @@ export const LOCALES: Record<LocaleCode, LocaleInfo> = {
     settings: 'Settings',
     share: 'Share',
     darkMode: 'Dark mode',
-    searchPlaceholder: 'Search 115 tools...',
+    searchPlaceholder: 'Search all tools...',
     navTextTools: 'Text Tools',
     navCodeData: 'Code & Data',
     navFontStyles: 'Font Styles',

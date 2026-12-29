@@ -91,3 +91,15 @@
 /tools/slugify/ /slugify-url-handle-generator/ 301
 /tools/utm-builder /utm-generator/ 301
 /tools/utm-builder/ /utm-generator/ 301
+
+# Legacy case modes and word count tool
+/tools/uppercase /uppercase-converter/ 301
+/tools/uppercase/ /uppercase-converter/ 301
+/tools/lowercase /lowercase-converter/ 301
+/tools/lowercase/ /lowercase-converter/ 301
+/tools/capitalize-case /capitalized-case-converter/ 301
+/tools/capitalize-case/ /capitalized-case-converter/ 301
+/tools/inverted-case /inverse-case-converter/ 301
+/tools/inverted-case/ /inverse-case-converter/ 301
+/tools/word-counter /online-sentence-counter/ 301
+/tools/word-counter/ /online-sentence-counter/ 301

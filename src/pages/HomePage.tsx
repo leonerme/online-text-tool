@@ -11,12 +11,15 @@ import {
   convertTitleCase,
   convertUpperCase,
 } from '../utils/caseConverters';
+import { SITE_DEFAULT_TITLE, SITE_DEFAULT_DESCRIPTION } from '../config/site';
 import { usePageMeta } from '../utils/documentMeta';
 import { trackToolEvent } from '../utils/analytics';
 import { TOOLS_REGISTRY, TOOL_CATEGORIES } from '../data/toolsRegistry';
 import { ActionToolbar } from '../components/ActionToolbar';
 
 const FEATURED_SLUGS = [
+  '/compare-two-lists/',
+  '/uppercase-converter/',
   '/strikethrough-text-generator/',
   '/reverse-text-generator/',
   '/upside-down-text-generator/',
@@ -76,10 +79,7 @@ export const HomePage: React.FC = () => {
   const { locale, sentenceSettings, showToast } = useApp();
   const [content, setContent] = useState('');
 
-  usePageMeta(
-    'Online Text Tool — Instant Case Converter & 115 Text, Code & Font Utilities',
-    'Convert capitalization, clean messy drafts, format code, generate Unicode fonts, build QR codes, and compare text privately in your browser on Online Text Tool.'
-  );
+  usePageMeta(SITE_DEFAULT_TITLE, SITE_DEFAULT_DESCRIPTION);
 
   const customTerms = useMemo(
     () => sentenceSettings.customTermsText.split(/\r?\n/).filter((l) => l.trim().length > 0),
@@ -260,7 +260,7 @@ export const HomePage: React.FC = () => {
             Case Formatting Reference &amp; Complete Workspace Guide
           </h2>
           <p className="editorial-lead">
-            Online Text Tool combines an instant 7-mode capitalization editor with 115 specialized
+            Online Text Tool combines an instant 7-mode capitalization editor with {TOOLS_REGISTRY.length} specialized
             text, developer, Unicode font, and random generator utilities — all executing locally
             inside your browser with zero server storage.
           </p>
@@ -281,17 +281,17 @@ export const HomePage: React.FC = () => {
             <h3>All 7 Capitalization Modes Explained</h3>
             <ul className="editorial-ul">
               <li><strong>Sentence case (Sc):</strong> Capitalizes the start of sentences, lines, and standalone &ldquo;I&rdquo; while preserving acronyms and proper nouns.</li>
-              <li><strong>lower case (lc):</strong> Converts every letter to lowercase for consistent data normalization.</li>
-              <li><strong>UPPER CASE (UC):</strong> Transforms every character to capital letters for headings or emphasis.</li>
-              <li><strong>Capitalized Case (CC):</strong> Capitalizes the first letter of every word cleanly while keeping contractions intact.</li>
+              <li><strong><Link to="/lowercase-converter/">lower case (lc)</Link>:</strong> Converts every letter to lowercase for consistent data normalization.</li>
+              <li><strong><Link to="/uppercase-converter/">UPPER CASE (UC)</Link>:</strong> Transforms every character to capital letters for headings or emphasis.</li>
+              <li><strong><Link to="/capitalized-case-converter/">Capitalized Case (CC)</Link>:</strong> Capitalizes the first letter of every word cleanly while keeping contractions intact.</li>
               <li><strong>aLtErNaTiNg cAsE (aC):</strong> Alternates uppercase and lowercase by character index across the entire string.</li>
               <li><strong>Title Case (TC):</strong> Capitalizes principal words while keeping short articles, conjunctions, and prepositions lowercase.</li>
-              <li><strong>InVeRsE CaSe (iC):</strong> Swaps every uppercase letter to lowercase and vice versa — ideal for fixing accidental Caps Lock inversions.</li>
+              <li><strong><Link to="/inverse-case-converter/">InVeRsE CaSe (iC)</Link>:</strong> Swaps every uppercase letter to lowercase and vice versa — ideal for fixing accidental Caps Lock inversions.</li>
             </ul>
           </section>
 
           <section className="editorial-block">
-            <h3>Explore 115 Tools Across Four Workspaces</h3>
+            <h3>Explore {TOOLS_REGISTRY.length} Tools Across Four Workspaces</h3>
             <p>
               Beyond everyday case conversion, use <code>Ctrl+K</code> anywhere to jump between{' '}
               <Link to="/online-text-tools/?category=Text%20Tools" style={{ color: 'var(--color-accent)', fontWeight: 600 }}>Text Tools</Link>{' '}
