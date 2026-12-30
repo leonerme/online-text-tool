@@ -1161,51 +1161,66 @@ export const TEXT_TOOLS_SEO: Record<string, ToolSeoDetail> = {
     keywords: ['online sentence counter', 'sentence length checker', 'word and sentence count', 'reading time calculator'],
     introCopy:
       'Analyze sentence count, average words per sentence, estimated reading time, character totals, and a sentence-by-sentence length breakdown in real time.',
-    editorialRootHeading: 'Sentence Length, Pacing & Readability Guide',
+    editorialRootHeading: 'How to check a word limit and reproduce the count',
     editorialSummary:
-      'Strong writing balances crisp short sentences with well-paced longer thoughts. When sentences consistently creep past 25–30 words, readers lose track of clauses. Online Text Tool highlights every individual sentence alongside its exact word count so you can spot dense passages at a glance.',
+      'Imagine a story contest with a 100-word limit. The title is excluded, and the last line contains a dash. Before cutting a word, check which parts of the entry the organizer counts and how the counter handles punctuation.',
     sections: [
       {
-        heading: 'How to Audit Sentence Pacing',
+        heading: 'Count the same passage twice',
         orderedSteps: [
-          'Paste your article, speech, essay, or landing page copy into the editor.',
-          'Check top-level metrics: Sentences, Words, Characters, No Spaces, Paragraphs, Avg Words/Sent, and estimated Read Time.',
-          'Scroll down to the Sentence Breakdown list to inspect word counts sentence by sentence.',
+          'Replace all the sample text with the entry. If the rules exclude the title, caption or byline, leave those lines out. The counter reads the whole field, even when you highlight just one sentence.',
+          'Read Words, then compare it with the alternative rule in the table below. Start each example in an empty field. For the blank-line example, press Enter twice between Red and Blue.',
+          'When comparing two editors, use the same text, punctuation and spacing in both. Follow the submission rules if the totals disagree.',
         ],
       },
       {
-        heading: 'How Reading Time Is Estimated',
+        heading: 'Why the two word counts differ',
         paragraphs: [
-          'Read Time divides total words by an average adult silent reading pace of 225 words per minute and converts it cleanly into seconds — ideal for scripting presentations, podcasts, or blog headers.',
+          'The Words total counts every nonempty chunk separated by whitespace. Spaces, tabs and line breaks separate chunks. An apostrophe or hyphen inside a chunk keeps it together. A standalone dash or emoji gets its own count.',
+          'The comparison column uses a second, illustrative rule. Split the text the same way, then count only chunks containing at least one Unicode letter or number. This excludes punctuation-only chunks. Neither method finds word boundaries reliably in languages written without spaces.',
         ],
       },
       {
-        heading: 'Spotting Overlong Sentences & Tightening Copy',
+        heading: 'Read the other totals',
         paragraphs: [
-          'Scanning the live Sentence Breakdown helps editors spot consecutive 30-word sentences that strain reader attention. Breaking one tangled sentence into two crisp statements boosts clarity immediately — and pairing with Duplicate Word Finder ensures varied vocabulary across nearby lines.',
+          'Characters measures UTF-16 code units, including spaces and line breaks. In Go 🙂 the two letters, one space and two units for the emoji add up to five. No Spaces drops all whitespace, including tabs and newlines.',
+          'A blank line separates paragraphs. Sentence Breakdown uses punctuation and line breaks. Abbreviations may split one thought, and lines with no recognized Latin letters or digits may be skipped even when Words is positive.',
+          'Read Time assumes 225 words per minute. Divide Words by 225, multiply by 60 and round up to whole seconds. At 100 words the display reads 27 seconds. Time a spoken rehearsal separately.',
         ],
       },
     ],
+    referenceTable: {
+      caption: 'Word count comparison for the same input',
+      headers: ['Input', 'Words', 'Chunks with a letter or number', 'Characters', 'No Spaces'],
+      rows: [
+        { cells: ["Don't re-enter.", '2', '2', '15', '14'] },
+        { cells: ['one — two', '3', '2', '9', '7'] },
+        { cells: ['one—two', '1', '1', '7', '7'] },
+        { cells: ['Go 🙂', '2', '1', '5', '4'] },
+        { cells: ['Red ↵ ↵ Blue', '2', '2', '9', '7'] },
+        { cells: ['বাংলা ভাষা', '2', '2', '10', '9'] },
+      ],
+    },
     faqs: [
       {
-        q: 'What is a healthy average words-per-sentence target?',
-        a: 'For web articles and documentation, aiming for an average of 14–20 words per sentence — while mixing shorter 6–10 word punchlines — keeps prose clear and readable.',
+        q: 'Does the title count?',
+        a: 'Every word in the field counts. For example, New Light followed by We run fast. totals five words. Delete the title to count the three-word body alone.',
       },
       {
-        q: 'Are lines without trailing punctuation counted?',
-        a: 'Yes, headings or standalone lines containing alphanumeric text count cleanly in the sentence breakdown.',
+        q: 'Why is my paragraph count smaller than my line count?',
+        a: 'Consecutive nonempty lines belong to one paragraph. In the table, ↵ ↵ means two line feeds without any spaces. Red and Blue occupy three lines in total, including one empty line, and form two paragraphs.',
       },
       {
-        q: 'Does Online Sentence Counter also count characters without spaces?',
-        a: 'Yes — alongside total Characters and Words, the counter strip reports Characters (No Spaces) and Paragraph counts live as you type.',
+        q: 'Can I use the alternative count for a competition?',
+        a: 'The comparison explains why totals can differ. Use the method specified by the organizer and keep a copy of the submitted version.',
       },
     ],
     inlineLinks: [
       { label: 'Word Frequency Counter', to: '/word-frequency-counter/' },
-      { label: 'Duplicate Word Finder', to: '/duplicate-word-finder/' },
+      { label: 'Remove Line Breaks', to: '/remove-line-breaks/' },
       { label: 'Sentence Case Converter', to: '/sentence-case/' },
     ],
-    lastUpdated: 'November 2026',
+    lastUpdated: 'December 2026',
   },
 
   'phonetic-spelling-generator': {
