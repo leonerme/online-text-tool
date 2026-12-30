@@ -16,6 +16,7 @@ const seen = new Map();
 let links = 0;
 let scenarios = 0;
 const incoming = new Set();
+const worksheets = new Set();
 
 for (const url of [...pages, site + '/404.html']) {
   const { origin, pathname } = new URL(url);
@@ -44,6 +45,12 @@ for (const url of [...pages, site + '/404.html']) {
     for (const link of doc.querySelectorAll('a[href]')) {
       const target = new URL(link.getAttribute('href'), url);
       if (target.hostname !== new URL(site).hostname) continue;
+      if (link.hasAttribute('download') && /^\/references\/[a-z0-9-]+\.txt$/.test(target.pathname)) {
+        assert.equal(target.href, site + '/references/' + pathname.slice(1, -1) + '.txt');
+        assert(read(target.pathname.slice(1)).includes(url), 'Missing worksheet attribution for ' + url);
+        worksheets.add(target.pathname);
+        continue;
+      }
       const destination = target.origin + target.pathname;
       assert(pages.has(destination), url + ' links outside canonical routes to ' + destination);
       if (destination !== url) incoming.add(destination);
@@ -64,5 +71,6 @@ for (const url of [...pages, site + '/404.html']) {
     scenarios++;
   }
 }
+assert.equal(worksheets.size, 4, 'Expected four downloadable worksheets');
 for (const url of pages) assert(incoming.has(url), 'No inbound links for ' + url);
 console.log('Checked %d pages plus 404, %d internal links and %d analytics scenarios.', pages.size, links, scenarios);

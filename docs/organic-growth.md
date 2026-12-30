@@ -60,3 +60,16 @@ The extension processes selections on your device. Some editors require a clipbo
 - [ ] Establish a clean baseline for organic engagement, completed actions and mobile layout stability. Keep all advertising disabled during diagnosis.
 - [ ] If approved later, test one clearly labelled, fixed-size placement after the guide on a small page group. Keep ads away from input, results, navigation, Copy and Download. Check keyboard use, touch targets, layout shifts and accidental taps. Remove the placement if it interferes with the task or reduces completion.
 - [ ] Review [AdSense placement policies](https://support.google.com/adsense/answer/1346295) and publisher-specific setup before any application. Never invent a publisher ID or add a speculative ads.txt entry.
+
+## Phase 1 reference materials · 30 December 2026
+
+Track the five review branches separately. Production checks remain open until the changes ship.
+
+- [x] Prepare PDF reflow, spreadsheet and reversible JSON examples on `references/cleanup-json`.
+- [x] Compare whitespace counting with a letter-or-number rule on `references/word-count`.
+- [x] Compare eight capitalization settings with a manual editing example on `references/capitalization`.
+- [x] Explain extension access, shortcuts, clipboard behavior and support on `references/extension-guide`.
+- [x] Provide four fixed UTF-8 text worksheets with answer keys on `references/worksheets`.
+- [ ] After merge, record the production commit, Worker version and deployment time. Verify all four worksheet links on the canonical host. Compare their contents with the static files and check that no draft text is included.
+- [ ] Check the published extension guide against the installed extension on an allowed site using fictional text.
+- [ ] At four and eight weeks, compare new referring pages, engaged referrals and Web impressions separately for the four tools. Distinguish directory listings from independent references. Use aggregate data only.

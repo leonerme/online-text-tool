@@ -1,0 +1,51 @@
+ONLINE TEXT TOOL    /    WRITING WORKSHEET    /    DECEMBER 2026
+Rejoin wrapped lines without losing paragraphs
+https://onlinetexttool.net/remove-line-breaks/
+
+01   A PDF product description
+
+Copy the next five lines, including the empty line.
+
+The Clip-On lamp
+fits a shelf.
+
+Use a dry
+cloth.
+
+Choose Space and leave Trim lines on. Try both modes.
+How many paragraphs should the copied result contain?
+
+ANSWER   Keep paragraph breaks
+
+The Clip-On lamp fits a shelf.
+
+Use a dry cloth.
+
+ANSWER   Remove all line breaks
+
+The Clip-On lamp fits a shelf. Use a dry cloth.
+
+CHECK   The hyphen in Clip-On is part of the name. If a line ends in
+a hyphen, check the source before deleting it. A missing blank line
+between paragraphs must be restored before joining them.
+
+02   A single spreadsheet column
+
+Copy the four rows below. The second is deliberately blank.
+
+BK-01
+
+RD-02
+BK-01
+
+Use Remove all line breaks with Trim lines on. Try Comma and Pipe.
+
+ANSWER   Comma
+BK-01, RD-02, BK-01
+
+ANSWER   Pipe
+BK-01 | RD-02 | BK-01
+
+CHECK   The blank row disappears and the repeated code remains.
+Work on a copy if row position matters. A joined list is unsuitable
+for preserving a table with quoted commas or multiple columns.

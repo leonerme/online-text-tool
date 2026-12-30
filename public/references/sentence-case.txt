@@ -1,0 +1,49 @@
+ONLINE TEXT TOOL    /    EDITING WORKSHEET    /    DECEMBER 2026
+Choose a capitalization style for a heading
+https://onlinetexttool.net/sentence-case/
+
+SOURCE
+a guide to the API for iPhone by Nila
+
+Which words refer to a person, an acronym and a brand? Mark them
+before converting the heading. Compare the same text in each mode.
+
+TOOL OUTPUTS
+
+Sentence case with built-in correction and no custom terms
+A guide to the API for iPhone by nila
+
+Sentence case after adding Nila under Your custom terms
+A guide to the API for iPhone by Nila
+
+Title case with the AP setting
+A Guide to the Api for Iphone by Nila
+
+Capitalized case
+A Guide To The Api For Iphone By Nila
+
+Lowercase
+a guide to the api for iphone by nila
+
+Uppercase
+A GUIDE TO THE API FOR IPHONE BY NILA
+
+Inverse case
+A GUIDE TO THE api FOR IpHONE BY nILA
+
+Alternating case
+A GuIdE To tHe aPi fOr iPhOnE By nIlA
+
+EDITOR'S CHECK
+
+For a help article, use sentence case with the correct name.
+For a publication that capitalizes major words, one edited result is
+
+A Guide to the API for iPhone by Nila
+
+Restore API and iPhone by hand in the title. Check the spelling
+of Nila with the author. Keep a copy of the original heading.
+
+RELATED
+https://onlinetexttool.net/title-case-converter/
+https://onlinetexttool.net/capitalized-case-converter/
