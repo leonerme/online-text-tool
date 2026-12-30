@@ -1,0 +1,39 @@
+import { act } from 'react';
+import { createRoot } from 'react-dom/client';
+import { MemoryRouter } from 'react-router-dom';
+import { expect, it, vi } from 'vitest';
+import { AppProvider } from '../context/AppContext';
+import { AppRoutes } from '../App';
+import { CORE_SITE_ROUTES, SITE_CONTACT_EMAIL } from '../config/site';
+import { renderRouteHtml } from '../entry-server';
+
+const read = (path: string) => new DOMParser().parseFromString(renderRouteHtml(path).appHtml, 'text/html');
+
+it('includes practical workflows and an extension policy without an unverified install link', () => {
+  const doc = read('/apps/');
+  for (const slug of ['compare-two-lists', 'apa-citation-generator', 'xml-formatter', 'extension-privacy-policy']) {
+    expect(doc.querySelector('main section a[href="/' + slug + '/"]')).toBeTruthy();
+  }
+  expect(doc.querySelector('a[href*="chromewebstore"]')).toBeNull();
+  expect(read('/about/').querySelector('main a[href^="mailto:"]')?.getAttribute('href')).toBe('mailto:' + SITE_CONTACT_EMAIL);
+});
+
+it('keeps built and client titles and descriptions in sync on resource pages', () => {
+  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+  vi.stubGlobal('scrollTo', vi.fn());
+  try {
+    for (const path of ['/apps/', '/about/', '/terms/', '/privacy/', '/sitemap/', '/online-text-tools/']) {
+      const route = CORE_SITE_ROUTES.find(r => r.path === path)!;
+      const root = createRoot(document.createElement('div'));
+      try {
+        act(() => root.render(<AppProvider><MemoryRouter initialEntries={[path]}><AppRoutes /></MemoryRouter></AppProvider>));
+        expect(document.title).toBe(route.title);
+        expect(document.querySelector<HTMLMetaElement>('meta[name="description"]')?.content).toBe(route.description);
+      } finally {
+        act(() => root.unmount());
+      }
+    }
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});

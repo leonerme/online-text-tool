@@ -1,9 +1,10 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import { ToolMeta } from '../data/toolsRegistry';
 import { TOOL_SEO_DETAILS } from '../data/toolSeoData';
-import { usePageMeta } from '../utils/documentMeta';
+import { CORE_SITE_ROUTES } from '../config/site';
+import { normalizeCanonicalPath, usePageMeta } from '../utils/documentMeta';
 
 export const ToolHeader: React.FC<{
   tool?: ToolMeta;
@@ -15,8 +16,11 @@ export const ToolHeader: React.FC<{
   const finalTitle = title ?? tool?.name ?? 'Tool';
   const finalDesc = description ?? seo?.introCopy ?? tool?.description ?? '';
   const finalCategory = category ?? tool?.category;
-  const metaTitle = seo?.seoTitle ?? `${finalTitle} — Online Text Tool`;
-  const metaDesc = seo?.metaDescription ?? (description || tool?.description || undefined);
+  // Match the prerendered metadata on resource pages after client navigation.
+  const { pathname } = useLocation();
+  const core = tool ? undefined : CORE_SITE_ROUTES.find(route => route.path === normalizeCanonicalPath(pathname));
+  const metaTitle = seo?.seoTitle ?? core?.title ?? `${finalTitle} — Online Text Tool`;
+  const metaDesc = seo?.metaDescription ?? core?.description ?? (description || tool?.description || undefined);
   const metaKeywords = seo?.keywords ?? tool?.keywords;
 
   usePageMeta(metaTitle, metaDesc, metaKeywords, { tool, seo });
