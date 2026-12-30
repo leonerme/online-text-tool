@@ -1101,15 +1101,15 @@ export const CODE_DATA_SEO_PART2: Record<string, ToolSeoDetail> = {
   },
 
   'xml-formatter': {
-    seoTitle: 'XML Formatter, Validator & Minifier — Online Text Tool',
+    seoTitle: 'XML Formatter – Indent, Check and Minify XML',
     metaDescription:
-      'Validate XML syntax via browser DOMParser, pretty-print nested XML elements with custom tabs/spaces, or minify XML feeds cleanly on Online Text Tool.',
+      'Format XML with tabs or spaces, check for mismatched tags and minify a copy. Review the result before replacing a feed or configuration file.',
     keywords: ['xml formatter', 'xml validator', 'xml beautifier', 'xml minifier'],
     introCopy:
-      'Validate XML markup for mismatched tags, format nested feeds cleanly with custom indentation, or compress XML by stripping comments and whitespace.',
+      'Paste XML to check its syntax, indent nested tags or minify a copy. Keep the original if spaces inside text matter.',
     editorialRootHeading: 'XML Formatting, Validation & Minification Guide',
     editorialSummary:
-      'RSS/Atom feeds, Android manifests, Maven pom.xml files, SVG icons, and legacy SOAP payloads are notoriously tough to read when minified onto one endless line — and fragile when a single closing tag is misspelled. Online Text Tool validates XML natively via browser DOMParser before indenting cleanly.',
+      'If a product feed fails, try one item inside a single root element. Check that each opening tag matches its closing tag, then add the other items back. A successful parse checks syntax. It does not verify the fields required by a marketplace or a schema.',
     sections: [
       {
         heading: 'How to Format, Validate, or Minify XML',
@@ -1131,7 +1131,7 @@ export const CODE_DATA_SEO_PART2: Record<string, ToolSeoDetail> = {
           },
           {
             label: 'Self-Closing Nodes & Attributes',
-            text: 'Attributes and empty self-closing nodes (<item /> / <path />) stay strictly preserved during both formatting and minification.',
+            text: 'A self-closing tag such as <item /> has no child text. Keep attribute values in quotes and check any values that contain repeated spaces after minifying.',
           },
         ],
       },
@@ -1145,7 +1145,7 @@ export const CODE_DATA_SEO_PART2: Record<string, ToolSeoDetail> = {
     faqs: [
       {
         q: 'Does XML Minify strip XML comments?',
-        a: 'Yes — XML comments (<!-- ... -->) and redundant spacing between element nodes strip cleanly while element attributes and text remain intact.',
+        a: 'Yes. Minify also collapses repeated whitespace, including spaces in text and attribute values. If those spaces carry meaning, keep the original and compare both versions before using the result.',
       },
       {
         q: 'Does XML Formatter validate SVG icons too?',
@@ -1157,11 +1157,12 @@ export const CODE_DATA_SEO_PART2: Record<string, ToolSeoDetail> = {
       },
     ],
     inlineLinks: [
+      { label: 'Compare the original and formatted XML', to: '/text-compare/' },
       { label: 'HTML Formatter', to: '/html-formatter/' },
       { label: 'JSON Formatter & Minifier', to: '/json-formatter/' },
       { label: 'YAML Formatter', to: '/yaml-formatter/' },
     ],
-    lastUpdated: 'November 2026',
+    lastUpdated: 'December 2026',
   },
 
   'yaml-formatter': {

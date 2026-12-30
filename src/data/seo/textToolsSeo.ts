@@ -2,15 +2,15 @@ import type { ToolSeoDetail } from '../toolSeoData';
 
 export const TEXT_TOOLS_SEO: Record<string, ToolSeoDetail> = {
   'apa-citation-generator': {
-    seoTitle: 'APA 7th Edition Citation Generator — Online Text Tool',
+    seoTitle: 'APA Citation Generator – APA 7 References and In-Text Citations',
     metaDescription:
-      'Generate accurate APA 7th edition reference list entries and in-text citations for journals, books, websites, conference papers, and videos on Online Text Tool.',
+      'Create an APA 7 reference and matching in-text citation for a book, article, website, video or conference paper. Copy the result and check it against your source.',
     keywords: ['apa citation generator', 'apa 7th edition', 'apa reference maker', 'in-text citation generator'],
     introCopy:
-      'Build clean APA 7th edition reference entries and matching in-text citations in seconds without memorizing punctuation rules for italics, initials, or DOI links.',
+      'Choose a source type and enter its details to draft an APA 7 reference and an in-text citation. Check author order, dates and capitalization before copying.',
     editorialRootHeading: 'APA 7th Edition Citation Guide & Formatting Rules',
     editorialSummary:
-      'The Publication Manual of the American Psychological Association (7th Edition) standardizes how researchers credit journal articles, books, web pages, conference proceedings, and online videos. Online Text Tool formats your author initials, title capitalization, source italics, and DOI hyperlinks directly in the browser.',
+      'For a journal article, enter the article title in Title and the journal title in Journal Name. Put the issue in its own field. Check that the DOI belongs to the article, then apply italics and a hanging indent in your document after pasting.',
     sections: [
       {
         heading: 'How to Build an APA 7th Citation',
@@ -18,7 +18,7 @@ export const TEXT_TOOLS_SEO: Record<string, ToolSeoDetail> = {
           'Choose your Source Type (Journal Article, Book, Website, Conference Paper, or Video / YouTube).',
           'Add one or more authors with First, Middle, and Last names using the Add Author button.',
           'Enter the publication year, title, source or publisher name, optional volume/issue/pages, and DOI or URL.',
-          'Copy either the formatted Reference List Citation (with automatic hanging indent styling) or the In-Text Citation.',
+          'Copy the reference or the in-text citation. The clipboard contains plain text. Apply italics and a hanging indent in your document editor.',
         ],
       },
       {
@@ -36,7 +36,7 @@ export const TEXT_TOOLS_SEO: Record<string, ToolSeoDetail> = {
           {
             before: 'Journal: Jane A. Doe (2026) | Journal of Digital Writing, 14(2), 45-62',
             after: 'Doe, J. A. (2026). Advances in automated text formatting tools. Journal of Digital Writing, 14(2), 45-62. https://doi.org/10.1000/xyz123',
-            note: 'Bare DOIs starting with 10. are automatically normalized into full https://doi.org/ links.',
+            note: 'This fictional example illustrates the format. Replace the sample DOI with the one printed on your source.',
           },
         ],
       },
@@ -79,11 +79,12 @@ export const TEXT_TOOLS_SEO: Record<string, ToolSeoDetail> = {
       },
     ],
     inlineLinks: [
+      { label: 'Compare a draft with your source', to: '/text-compare/' },
       { label: 'Title Case Converter', to: '/title-case-converter/' },
       { label: 'Sentence Case Converter', to: '/sentence-case/' },
       { label: 'Online Sentence Counter', to: '/online-sentence-counter/' },
     ],
-    lastUpdated: 'November 2026',
+    lastUpdated: 'December 2026',
   },
 
   'ascii-art-generator': {
@@ -224,13 +225,13 @@ export const TEXT_TOOLS_SEO: Record<string, ToolSeoDetail> = {
   'compare-two-lists': {
     seoTitle: 'Compare Two Lists Online – Find Matches and Differences',
     metaDescription:
-      'Paste two lists or Excel columns to find matching items, missing rows and unique entries. Ignore case or extra spaces, then copy or save each result.',
+      'Compare two Excel columns or plain text lists. Find missing items, matches and unique rows, adjust spacing and case, then copy or save the results.',
     keywords: ['compare two lists', 'list diff tool', 'find common items in two lists', 'list intersection'],
     introCopy:
-      'Paste one item per line in each box. See what appears only in A, only in B or in both, and get a combined list without duplicates.',
+      'Paste one item per line. Compare two lists to find missing entries, see matches and combine both lists without duplicates.',
     editorialRootHeading: 'How to find missing items between two lists',
     editorialSummary:
-      'Suppose List A holds the SKUs you ordered and List B holds the SKUs you received. Only in List A shows missing products. Only in List B shows unexpected ones. Each SKU appears once, so compare quantities separately.',
+      'Suppose the order column contains A12, B20 and B20 on separate lines. The shipment column contains a12 and C06. With the default settings, A12 matches a12, B20 is missing and C06 is unexpected. Each SKU appears once, so check quantities separately.',
     sections: [
       {
         heading: 'How to Compare Two Lists',
@@ -285,6 +286,7 @@ export const TEXT_TOOLS_SEO: Record<string, ToolSeoDetail> = {
       },
     ],
     inlineLinks: [
+      { label: 'Clean extra spaces before comparing', to: '/whitespace-remover/' },
       { label: 'Text Compare', to: '/text-compare/' },
       { label: 'Duplicate Line Remover', to: '/duplicate-line-remover/' },
       { label: 'Sort Words Alphabetically', to: '/sort-alphabetically/' },
@@ -889,15 +891,15 @@ export const TEXT_TOOLS_SEO: Record<string, ToolSeoDetail> = {
   },
 
   'lorem-ipsum-generator': {
-    seoTitle: 'Lorem Ipsum Placeholder Text Generator — Online Text Tool',
+    seoTitle: 'Lorem Ipsum Generator – Words, Sentences or Paragraphs',
     metaDescription:
-      'Generate classic Lorem Ipsum dummy copy by paragraphs, sentences, or word count with optional HTML <p> paragraph tags on Online Text Tool.',
+      'Generate placeholder text by word, sentence or paragraph count. Choose the classic opening or wrap paragraphs in HTML tags for a layout mockup.',
     keywords: ['lorem ipsum generator', 'dummy text generator', 'placeholder text', 'lorem ipsum html'],
     introCopy:
-      'Create custom placeholder text measured by paragraphs, sentences, or exact word counts — with optional classic opening phrasing and HTML <p> wrappers.',
+      'Choose an amount from 1 to 200 and select words, sentences or paragraphs. Paragraph mode also offers HTML tags.',
     editorialRootHeading: 'Lorem Ipsum Origins & Design Prototyping Guide',
     editorialSummary:
-      'Designers and front-end developers use neutral Latin placeholder copy during wireframing so reviewers focus on layout hierarchy, line length, and typography rather than reading draft marketing copy.',
+      'To test a product card, start with 12 words for a short description. Try 30 words next and check whether the button moves. For an article layout, switch to paragraphs and test the spacing with and without HTML tags.',
     sections: [
       {
         heading: 'How to Generate Custom Dummy Copy',
@@ -943,11 +945,12 @@ export const TEXT_TOOLS_SEO: Record<string, ToolSeoDetail> = {
       },
     ],
     inlineLinks: [
+      { label: 'Turn a draft into plain text', to: '/plain-text-converter/' },
       { label: 'Online Sentence Counter', to: '/online-sentence-counter/' },
       { label: 'HTML Formatter', to: '/html-formatter/' },
       { label: 'Word Frequency Counter', to: '/word-frequency-counter/' },
     ],
-    lastUpdated: 'November 2026',
+    lastUpdated: 'December 2026',
   },
 
   'nato-alphabet-translator': {
@@ -1693,15 +1696,15 @@ export const TEXT_TOOLS_SEO: Record<string, ToolSeoDetail> = {
   },
 
   'roman-numeral-date-converter': {
-    seoTitle: 'Roman Numeral Date & Number Converter — Online Text Tool',
+    seoTitle: 'Roman Numeral Date Converter – Birthdays and Anniversaries',
     metaDescription:
-      'Convert dates into Roman numerals (MM.DD.YYYY, DD.MM.YYYY, YYYY.MM.DD) or convert integers 1–3999 to and from Roman notation on Online Text Tool.',
+      'Turn a date into Roman numerals in month-first, day-first or year-first order. Choose a separator or convert a single number between 1 and 3999.',
     keywords: ['roman numeral date converter', 'roman numeral converter', 'date in roman numerals'],
     introCopy:
-      'Translate birthdays, anniversaries, and historical years into cleanly formatted Roman numeral dates or convert integers between 1 and 3999 both ways.',
+      'Pick a date and choose the order of the month, day and year. Switch to number mode to read or write one Roman numeral.',
     editorialRootHeading: 'Roman Numeral Dates & Subtractive Notation Guide',
     editorialSummary:
-      'Roman numerals remain iconic on cornerstone plaques, watch dials, copyright notices, book chapters, and commemorative tattoos. Online Text Tool formats complete dates across US, European, and ISO orders with customizable dot, hyphen, slash, or middle-dot separators.',
+      'For March 9, 2026, month first gives III.IX.MMXXVI and day first gives IX.III.MMXXVI. Both are valid ways to write different dates, so confirm the order before sending a design for engraving.',
     sections: [
       {
         heading: 'How to Format Dates or Numbers in Roman Numerals',
@@ -1751,11 +1754,12 @@ export const TEXT_TOOLS_SEO: Record<string, ToolSeoDetail> = {
       },
     ],
     inlineLinks: [
+      { label: 'Preview decorative lettering', to: '/fancy-text-generator/' },
       { label: 'Number to Words Converter', to: '/number-to-words-converter/' },
       { label: 'Random Date Generator', to: '/random-date-generator/' },
       { label: 'Number Sorter', to: '/number-sorter/' },
     ],
-    lastUpdated: 'November 2026',
+    lastUpdated: 'December 2026',
   },
 
   'shakespeare-translator': {
@@ -2137,15 +2141,15 @@ export const TEXT_TOOLS_SEO: Record<string, ToolSeoDetail> = {
   },
 
   'word-frequency-counter': {
-    seoTitle: 'Word Frequency Counter & Keyword Density Analyzer — Online Text Tool',
+    seoTitle: 'Word Frequency Counter – Keyword Counts and Percentages',
     metaDescription:
-      'Analyze exact word counts, usage percentages, and keyword frequency distributions with stop-word filters and CSV export on Online Text Tool.',
+      'Count repeated words and see their share of the text. Filter common words, adjust minimum length, sort the results and copy the table as CSV.',
     keywords: ['word frequency counter', 'keyword density checker', 'word count distribution'],
     introCopy:
-      'Count every unique word in your document alongside exact occurrence totals, percentage shares, visual distribution bars, and one-click CSV export.',
+      'Paste a draft to count individual words. Compare frequencies with or without common words and copy the table as CSV.',
     editorialRootHeading: 'Word Frequency & Keyword Density Analysis Guide',
     editorialSummary:
-      'Content editors, SEO analysts, and linguistic researchers rely on word frequency tables to verify core topic coverage, check keyword balance without unnatural stuffing, and quantify text datasets cleanly. Online Text Tool tokenizes Unicode words accurately and computes share percentages across your entire draft.',
+      'Try the phrase “red bag red”. With default settings, red accounts for two of three words. Set the minimum length to four and all three disappear. Filters change the total used for percentages, so use the same settings when comparing drafts.',
     sections: [
       {
         heading: 'How to Run a Word Frequency Audit',
@@ -2183,10 +2187,11 @@ export const TEXT_TOOLS_SEO: Record<string, ToolSeoDetail> = {
       },
     ],
     inlineLinks: [
+      { label: 'Compare wording across two drafts', to: '/text-compare/' },
       { label: 'Duplicate Word Finder', to: '/duplicate-word-finder/' },
       { label: 'Word Cloud Generator', to: '/word-cloud-generator/' },
       { label: 'Online Sentence Counter', to: '/online-sentence-counter/' },
     ],
-    lastUpdated: 'November 2026',
+    lastUpdated: 'December 2026',
   },
 };

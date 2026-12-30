@@ -280,12 +280,12 @@ export const HomePage: React.FC = () => {
           <section className="editorial-block">
             <h3>All 7 Capitalization Modes Explained</h3>
             <ul className="editorial-ul">
-              <li><strong>Sentence case (Sc):</strong> Capitalizes the start of sentences, lines, and standalone &ldquo;I&rdquo; while preserving acronyms and proper nouns.</li>
+              <li><strong><Link to="/sentence-case/">Sentence case (Sc)</Link>:</strong> Capitalizes the start of sentences, lines, and standalone &ldquo;I&rdquo; while preserving acronyms and proper nouns.</li>
               <li><strong><Link to="/lowercase-converter/">lower case (lc)</Link>:</strong> Converts every letter to lowercase for consistent data normalization.</li>
               <li><strong><Link to="/uppercase-converter/">UPPER CASE (UC)</Link>:</strong> Transforms every character to capital letters for headings or emphasis.</li>
               <li><strong><Link to="/capitalized-case-converter/">Capitalized Case (CC)</Link>:</strong> Capitalizes the first letter of every word cleanly while keeping contractions intact.</li>
               <li><strong>aLtErNaTiNg cAsE (aC):</strong> Alternates uppercase and lowercase by character index across the entire string.</li>
-              <li><strong>Title Case (TC):</strong> Capitalizes principal words while keeping short articles, conjunctions, and prepositions lowercase.</li>
+              <li><strong><Link to="/title-case-converter/">Title Case (TC)</Link>:</strong> Capitalizes principal words while keeping short articles, conjunctions, and prepositions lowercase.</li>
               <li><strong><Link to="/inverse-case-converter/">InVeRsE CaSe (iC)</Link>:</strong> Swaps every uppercase letter to lowercase and vice versa — ideal for fixing accidental Caps Lock inversions.</li>
             </ul>
           </section>

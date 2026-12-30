@@ -282,9 +282,9 @@ export const FLAGSHIP_TOOL_SEO_DETAILS: Record<string, ToolSeoDetail> = {
   },
 
   'small-text-generator': {
-    seoTitle: 'Small Text Generator (Tiny & Small Caps) — Online Text Tool',
+    seoTitle: 'Small Text Generator – Small Caps, Superscript and Subscript',
     metaDescription:
-      'Turn standard letters into tiny small caps, superscript, and subscript Unicode text ready to copy and paste into social bios and posts on Online Text Tool.',
+      'Preview small caps, raised letters and lowered text side by side. Copy Unicode characters for a profile, message or short label.',
     keywords: [
       'small text generator',
       'tiny text generator',
@@ -294,10 +294,10 @@ export const FLAGSHIP_TOOL_SEO_DETAILS: Record<string, ToolSeoDetail> = {
       'tiny font copy and paste',
     ],
     introCopy:
-      'Shrink everyday words into compact Small Caps, Superscript, and Subscript Unicode characters that work directly inside plain-text fields. Type your phrase once, compare each miniature style side by side, pin favorites, and copy with a single click.',
+      'Enter text once to compare small caps, superscript and subscript. Copy the style that fits your label or bio.',
     editorialRootHeading: 'Small Text Generator — Unicode Tiny Letters Explained',
     editorialSummary:
-      'Most social media profiles, comment boxes, chat statuses, and spreadsheets strip out rich HTML formatting and font-size tags. A Small Text Generator solves this by mapping standard Latin letters and digits onto distinct miniature characters defined inside the Unicode standard.',
+      'For a footnote marker, type 12 and choose superscript to get ¹². For the number in H₂O, convert just the 2 to subscript and paste it between H and O. Some letters have no small equivalent and stay unchanged.',
     sections: [
       {
         heading: 'How to Generate and Copy Tiny Text',
@@ -379,12 +379,13 @@ export const FLAGSHIP_TOOL_SEO_DETAILS: Record<string, ToolSeoDetail> = {
       },
     ],
     inlineLinks: [
+      { label: 'Stack characters vertically', to: '/stacked-text-generator/' },
       { label: 'Superscript Generator', to: '/superscript-generator/' },
       { label: 'Subscript Generator', to: '/subscript-generator/' },
       { label: 'Unicode Text Converter', to: '/unicode-text-converter/' },
       { label: 'Unicode to Text Converter', to: '/unicode-to-text-converter/' },
     ],
-    lastUpdated: 'November 2026',
+    lastUpdated: 'December 2026',
   },
 
   'strikethrough-text-generator': {
