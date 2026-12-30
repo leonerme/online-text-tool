@@ -1016,35 +1016,39 @@ export const CODE_DATA_SEO_PART1: Record<string, ToolSeoDetail> = {
     keywords: ['json stringify text', 'escape json string', 'json string escaper'],
     introCopy:
       'Convert raw multi-line paragraphs, HTML fragments, or prompts into safely escaped JSON string literals (with optional outer quotes).',
-    editorialRootHeading: 'JSON String Escaping & Serialization Guide',
+    editorialRootHeading: 'How to escape a JSON string and verify it',
     editorialSummary:
-      'Embedding multi-line SQL queries, AI system prompts, HTML email markup, or Windows file paths inside JSON payloads breaks parsers immediately unless newlines become \\n, tabs become \\t, backslashes become \\\\, and double quotes become \\". Online Text Tool serializes and reverses escaped strings cleanly.',
+      'A shipping label might contain quotation marks, a line break and a Windows path. JSON needs a way to tell those characters apart from the quotes that mark the ends of a string. Try this fictional label before preparing a real field.',
     sections: [
       {
-        heading: 'How to Escape or Unescape JSON Strings',
-        paragraphs: [
-          'Avoid tedious manual backslash counting when drafting Postman requests, fixture JSON files, or API configuration blobs.',
-        ],
+        heading: 'Escape one two-line value',
         orderedSteps: [
-          'Paste plain multi-line text, code, or HTML into Input.',
-          'Toggle Wrap with outer quotes on when generating a full JSON property value, or off when pasting inside existing quotes.',
-          'Switch to Unescape / Unstringify anytime to reverse escaped strings back to clean multi-line prose.',
+          'Choose Escape / Stringify and leave Wrap with outer quotes enabled. Enter the two lines below with one line feed between them and no trailing newline.',
+          'Copy the whole output, including both outer quotes. Use it as the value of a single JSON field.',
         ],
-      },
-      {
-        heading: 'Escape Sequences Handled Automatically',
         examples: [
           {
-            before: 'Line 1\nLine "2" — C:\\docs',
-            after: '"Line 1\\nLine \\"2\\" — C:\\\\docs"',
-            note: 'Escapes newlines, inner double quotes, and literal backslashes accurately via JSON.stringify.',
+            before: 'Box "A"\nC:\\labels',
+            after: '"Box \\"A\\"\\nC:\\\\labels"',
+            note: 'The input has 17 characters. The two inner quotes, line feed and backslash each add one character when escaped. The outer quotes add two more, for 23 in total.',
           },
         ],
       },
       {
-        heading: 'Outer Quotes Toggle Explained',
+        heading: 'Check the result in reverse',
         paragraphs: [
-          'Enabling Wrap with outer quotes outputs a complete, paste-ready JSON string value ("..."). Disabling it strips the opening and closing quotation marks so you can paste directly between existing quotes inside an IDE template or cURL command.',
+          'Paste the complete escaped output into Input and choose Unescape / Unstringify. The original two lines should return, including one backslash before labels. You can also paste the same value into JSON Unstringifier.',
+          'A literal backslash followed by the letter n is different from a line feed. If you still see a slash and an n after decoding, check whether the source had those two characters or was escaped twice.',
+        ],
+        examples: [
+          { before: '"Box \\"A\\"\\nC:\\\\labels"', after: 'Box "A"\nC:\\labels', note: 'One decode restores the original 17 characters.' },
+        ],
+      },
+      {
+        heading: 'When to omit the outer quotes',
+        paragraphs: [
+          'Only turn off wrapping if your template already supplies the enclosing quotes. The example then has 21 characters. That fragment alone is not a complete JSON string.',
+          'Use JSON Formatter to validate the entire object after inserting the value. Escaping a whole object as text instead would produce a single string and hide its fields from code expecting an object.',
         ],
       },
     ],
@@ -1077,7 +1081,7 @@ export const CODE_DATA_SEO_PART1: Record<string, ToolSeoDetail> = {
       { label: 'JSON Formatter & Minifier', to: '/json-formatter/' },
       { label: 'URL Encode and Decode', to: '/url-encode-decode/' },
     ],
-    lastUpdated: 'November 2026',
+    lastUpdated: 'December 2026',
   },
 
   'json-to-yaml-converter': {
