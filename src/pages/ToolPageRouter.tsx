@@ -1,6 +1,6 @@
 import React, { Suspense, lazy } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { TOOLS_BY_SLUG, ToolMeta } from '../data/toolsRegistry';
+import { TOOLS_BY_SLUG, TOOLS_REGISTRY, ToolMeta } from '../data/toolsRegistry';
 import { usePageMeta } from '../utils/documentMeta';
 import { DualPaneTool } from '../components/DualPaneTool';
 import { convertUpperCase, convertLowerCase, convertCapitalizedCase, convertInverseCase } from '../utils/caseConverters';
@@ -256,7 +256,7 @@ function renderTool(tool: ToolMeta): React.ReactElement {
           tool={tool}
           lang="json"
           extension="json"
-          sampleCode={`{"app":"Online Text Tool","tools":115,"features":["case","fonts","code"]}`}
+          sampleCode={`{"app":"Online Text Tool","tools":${TOOLS_REGISTRY.length},"features":["case","fonts","code"]}`}
         />
       );
     case 'graphql-formatter':
@@ -276,7 +276,7 @@ function renderTool(tool: ToolMeta): React.ReactElement {
           extension="md"
           supportsMinify={false}
           showMarkdownPreview
-          sampleCode={`# Online Text Tool\n\nFormat **Markdown** and preview rendered _HTML_ side by side.`}
+          sampleCode={`## Online Text Tool\n\nFormat **Markdown** and preview rendered _HTML_ side by side.`}
         />
       );
     case 'xml-formatter':
@@ -285,7 +285,7 @@ function renderTool(tool: ToolMeta): React.ReactElement {
           tool={tool}
           lang="xml"
           extension="xml"
-          sampleCode={`<tools count="115"><tool id="1"><name>Online Text Tool</name></tool></tools>`}
+          sampleCode={`<tools count="1"><tool id="1"><name>Online Text Tool</name></tool></tools>`}
         />
       );
     case 'yaml-formatter':
@@ -294,7 +294,7 @@ function renderTool(tool: ToolMeta): React.ReactElement {
           tool={tool}
           lang="yaml"
           extension="yaml"
-          sampleCode={`app: Online Text Tool\ntools: 115\ncategories:\n  - Text Tools\n  - Code & Data`}
+          sampleCode={`app: Online Text Tool\ntools: ${TOOLS_REGISTRY.length}\ncategories:\n  - Text Tools\n  - Code & Data`}
         />
       );
     case 'csv-to-json':
