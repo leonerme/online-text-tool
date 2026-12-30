@@ -69,47 +69,47 @@ export const RANDOM_GENERATORS_SEO: Record<string, ToolSeoDetail> = {
   },
 
   'random-choice-generator': {
-    seoTitle: 'Random Choice Generator & Name Picker — Online Text Tool',
+    seoTitle: 'Random Choice Generator – Pick a Name or Item from a List',
     metaDescription:
-      'Pick one or multiple random choices from any custom list with or without repeat picks using cryptographic randomness on Online Text Tool.',
+      'Enter one option per line and pick up to 100 entries. Choose whether to allow repeat picks and copy the results for your group.',
     keywords: ['random choice generator', 'random name picker', 'decision maker', 'raffle picker'],
     introCopy:
-      'Pick a single winner or draw multiple random selections from your list — with an option to allow or forbid repeat picks.',
+      'Paste one option per line, set how many entries to pick and choose whether a line can be drawn again.',
     editorialRootHeading: 'Random Choice & Fair Giveaway Selection Guide',
     editorialSummary:
-      'Whether picking a lunch spot, assigning classroom presenters, or selecting raffle winners, Random Choice Generator eliminates human bias by drawing selections with browser Web Crypto randomness.',
+      'Each line is a ticket. With Ana, Ana and Ben on separate lines, Ana has two chances in three on the first draw. Even with repeat picks off, both Ana lines can win. Remove duplicate lines first if each person should have one chance.',
     sections: [
       {
         heading: 'How to Pick Random Winners',
         orderedSteps: [
           'Paste candidate names, restaurants, or tasks one per line in Items.',
           'Set How many to pick (1–100) using the − / + spinbutton.',
-          'Leave Allow repeat picks unchecked for unique draws (like raffles), or check it for sampling with replacement.',
+          'Leave Allow repeat picks unchecked to draw each line at most once. Check it to return each line to the pool after a draw.',
           'Click Generate to view your picks immediately.',
         ],
       },
       {
         heading: 'Sampling Without Replacement vs. Repeat Picks',
         paragraphs: [
-          'When Allow repeat picks is turned off, Online Text Tool shuffles the deduplicated or raw array once and takes the first K entries so no candidate can win twice in one draw. When Allow repeat picks is turned on, each slot is drawn independently from the full pool.',
+          'With repeats off, the picker shuffles the nonblank lines and takes the requested number from the top. With repeats on, every pick starts with the full list again.',
         ],
       },
       {
         heading: 'Handling Weighted Entries',
         paragraphs: [
-          'Want to give a participant extra raffle tickets? Simply list their name on multiple lines in the Items textarea while keeping Allow repeat picks enabled or inspecting the proportional odds.',
+          'For two tickets per person, enter each name twice. If two people share a name, include distinct labels so you can tell which entry was drawn.',
         ],
       },
       {
         heading: 'Privacy & Instant Client-Side Execution',
         paragraphs: [
-          'All candidate lists remain strictly inside your browser session with zero external tracking.',
+          'The draw runs in your browser. You can use initials or ticket numbers instead of full names.',
         ],
       },
     ],
     faqs: [
       {
-        q: 'What happens if I ask for more unique picks than items in my list?',
+        q: 'What happens if I ask for more picks than lines in my list?',
         a: 'Without Allow repeat picks checked, the tool returns every available item in a randomized order without inventing duplicates.',
       },
       {
@@ -122,11 +122,12 @@ export const RANDOM_GENERATORS_SEO: Record<string, ToolSeoDetail> = {
       },
     ],
     inlineLinks: [
+      { label: 'Give each name one entry', to: '/duplicate-line-remover/' },
       { label: 'List Randomizer', to: '/list-randomizer/' },
       { label: 'Yes or No Wheel', to: '/yes-or-no-wheel/' },
       { label: 'Random Number Generator', to: '/random-number-generator/' },
     ],
-    lastUpdated: 'November 2026',
+    lastUpdated: 'December 2026',
   },
 
   'random-date-generator': {

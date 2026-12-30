@@ -245,15 +245,15 @@ export const FONT_STYLES_SEO: Record<string, ToolSeoDetail> = {
   },
 
   'cursed-text': {
-    seoTitle: 'Cursed Text Generator (Creepy & Distorted Fonts) — Online Text Tool',
+    seoTitle: 'Cursed Text Generator – Copy Glitch and Distorted Text',
     metaDescription:
-      'Generate creepy, distorted, void-marked, and glitch-corrupted text across multiple cursed Unicode styles for social posts and usernames on Online Text Tool.',
+      'Compare glitch effects, crossed letters and dark Unicode styles. Copy a short sample and check how it displays in your chat or profile.',
     keywords: ['cursed text tool', 'creepy text generator', 'distorted unicode font'],
     introCopy:
-      'Turn ordinary phrases into unsettling, glitch-ridden, and gothic-distorted Unicode text across 6 eerie styles ready for spooky memes and gaming tags.',
+      'Type a short phrase and choose a distorted style. Copy a preview to test the spacing in the app where you plan to use it.',
     editorialRootHeading: 'Cursed Text Styles & Combining Overlay Guide',
     editorialSummary:
-      'Cursed text layers medieval blackletter and double-struck letterforms with non-spacing combining marks, cross-outs, vertical glitch spikes, and upside-down flips to produce eerie corrupted visuals inside ordinary plain-text inputs.',
+      'For a two-line caption, try Cursed Static first. Creepy Glitch can extend into the line above or below. If letters overlap the rest of the caption, switch to a simpler style and keep important details in plain text.',
     sections: [
       {
         heading: 'How to Create Cursed Text',
@@ -293,11 +293,12 @@ export const FONT_STYLES_SEO: Record<string, ToolSeoDetail> = {
       },
     ],
     inlineLinks: [
+      { label: 'Compare stacked letters', to: '/stacked-text-generator/' },
       { label: 'Zalgo Text Generator', to: '/glitch-text-converter/' },
       { label: 'Gothic Text', to: '/gothic-font-generator/' },
       { label: 'Strikethrough Text Generator', to: '/strikethrough-text-generator/' },
     ],
-    lastUpdated: 'November 2026',
+    lastUpdated: 'December 2026',
   },
 
   'cursive-text-generator': {
@@ -846,15 +847,15 @@ export const FONT_STYLES_SEO: Record<string, ToolSeoDetail> = {
   },
 
   'slash-text-generator': {
-    seoTitle: 'Slash Text Generator (Diagonal & Split Slash) — Online Text Tool',
+    seoTitle: 'Slash Text Generator – Copy Diagonal Strikethrough Text',
     metaDescription:
-      'Overlay text with diagonal short slashes, long slashes, trailing slashes, or /split\\ brackets using Unicode on Online Text Tool.',
+      'Put a short or long diagonal line through each letter, or add a slash after it. Preview all four styles and copy the one that works in your app.',
     keywords: ['slash text generator', 'diagonal strikethrough', 'slash through letters'],
     introCopy:
-      'Add diagonal slash overlays (U+0337 / U+0338), trailing slash separators, or /split\\ brackets across any text string.',
+      'Type a word to compare four slash styles. Choose an overlay to cross out letters or a separator to keep the slashes beside them.',
     editorialRootHeading: 'Diagonal Slash & Overlay Text Guide',
     editorialSummary:
-      'Combining short solidus (U+0337) and combining long solidus (U+0338) overlays draw crisp diagonal slashes straight through characters — popular for redacted words, stylized cancellations, and edgy aesthetic headings.',
+      'Try AB. Slash Through (Long) gives A̸B̸, while Diagonal Slash gives A/B/. The first adds a mark to each letter. The second adds a separate character that stays visible even when an app drops combining marks. Neither option hides sensitive text.',
     sections: [
       {
         heading: 'Four Slash Variations Explained',
@@ -891,27 +892,28 @@ export const FONT_STYLES_SEO: Record<string, ToolSeoDetail> = {
       },
       {
         q: 'Do slash overlays work in social media bios?',
-        a: 'Yes — U+0337 and U+0338 render across Instagram, Discord, WhatsApp, and X.',
+        a: 'Try a short sample in your bio first. Some apps remove combining marks or display them differently from the preview.',
       },
     ],
     inlineLinks: [
+      { label: 'Remove overlay marks', to: '/unicode-to-text-converter/' },
       { label: 'Strikethrough Text Generator', to: '/strikethrough-text-generator/' },
       { label: 'Underline Text Generator', to: '/underline-text/' },
       { label: 'Zalgo Text Generator', to: '/glitch-text-converter/' },
     ],
-    lastUpdated: 'November 2026',
+    lastUpdated: 'December 2026',
   },
 
   'stacked-text-generator': {
-    seoTitle: 'Stacked Text Generator (Combining Above & Vertical) — Online Text Tool',
+    seoTitle: 'Stacked Text Generator – Vertical Text and Stacked Letters',
     metaDescription:
-      'Stack tiny combining letters above characters or arrange words vertically character-by-character using Unicode on Online Text Tool.',
+      'Write letters vertically or add miniature letters above supported characters. Compare the two styles and copy the result into a caption or message.',
     keywords: ['stacked text generator', 'vertical text generator', 'letters stacked above'],
     introCopy:
-      'Generate vertically stacked text in two styles: Unicode combining letters perched above characters (aͣ eͤ oͦ) and vertical line-by-line column stacking.',
+      'Use Vertical Stacked for one character per line. Use Stacked Letters to keep the word on one line with small letters above it.',
     editorialRootHeading: 'Stacked Unicode & Vertical Column Text Guide',
     editorialSummary:
-      'Medieval scribes often abbreviated words by placing tiny superscript letters directly above vowels — a convention preserved in Unicode’s Combining Diacritical Marks (U+0363–U+036F). Online Text Tool pairs this stacked-mark look with clean single-column vertical text.',
+      'Try cat. Vertical Stacked places c, a and t on three lines. Stacked Letters adds a small matching letter above each one. If a profile field removes line breaks, use the single-line version and check its appearance after pasting.',
     sections: [
       {
         heading: 'Two Stacking Styles Available',
@@ -948,11 +950,12 @@ export const FONT_STYLES_SEO: Record<string, ToolSeoDetail> = {
       },
     ],
     inlineLinks: [
+      { label: 'Try diagonal slash lettering', to: '/slash-text-generator/' },
       { label: 'Zalgo Text Generator', to: '/glitch-text-converter/' },
       { label: 'Small Text Generator', to: '/small-text-generator/' },
       { label: 'Underline Text Generator', to: '/underline-text/' },
     ],
-    lastUpdated: 'November 2026',
+    lastUpdated: 'December 2026',
   },
 
   'stylish-name-generator': {
