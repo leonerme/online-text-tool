@@ -372,6 +372,9 @@ export const HomePage: React.FC = () => {
             View Chrome extension
             <ArrowRight size={13} />
           </a>
+          <Link to="/apps/" className="action-btn" style={{ height: 32, fontSize: '0.83rem' }}>
+            Extension guide
+          </Link>
           <Link to="/online-notepad/" className="action-btn" style={{ height: 32, fontSize: '0.83rem' }}>
             Online Notepad
           </Link>
