@@ -25,6 +25,10 @@ export interface TextCounts {
   charactersNoSpaces: number;
 }
 
+export function estimateReadingSeconds(words: number): number {
+  return Math.ceil((words / 225) * 60);
+}
+
 export function countTextStats(text: string): TextCounts {
   if (!text) {
     return {

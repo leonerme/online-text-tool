@@ -3,7 +3,7 @@ import { Copy, Plus, Search, Trash2 } from 'lucide-react';
 import { ToolMeta } from '../../data/toolsRegistry';
 import { SYMBOL_CATEGORIES } from '../../data/symbolsDirectory';
 import { useApp } from '../../context/AppContext';
-import { countTextStats } from '../../utils/caseConverters';
+import { countTextStats, estimateReadingSeconds } from '../../utils/caseConverters';
 import {
   ApaAuthor,
   ApaSourceType,
@@ -743,7 +743,7 @@ export const SentenceCounterTool: React.FC<{ tool: ToolMeta }> = ({ tool }) => {
       .filter((s) => /[a-zA-Z0-9\u00C0-\u024F]/.test(s));
   }, [text]);
 
-  const readingSec = Math.ceil((stats.words / 225) * 60);
+  const readingSec = estimateReadingSeconds(stats.words);
   const avgWords = stats.sentences > 0 ? (stats.words / stats.sentences).toFixed(1) : '0';
 
   return (
