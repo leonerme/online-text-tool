@@ -1,0 +1,46 @@
+ONLINE TEXT TOOL    /    COUNTING WORKSHEET    /    DECEMBER 2026
+Why two word counts can differ
+https://onlinetexttool.net/online-sentence-counter/
+
+Replace the sample with one test at a time. Do not include the
+test number, surrounding whitespace or a final line break.
+
+01   Don't re-enter.
+02   one — two
+03   one—two
+04   Go 🙂
+05   Red followed by two line feeds and then Blue
+06   বাংলা ভাষা
+
+For test 05 copy the three lines below, including the empty line.
+
+Red
+
+Blue
+
+A   Count each nonempty chunk separated by whitespace.
+    This is the tool's Words total.
+B   Start with A and remove chunks with no Unicode letter or number.
+    This comparison is a manual exercise.
+
+ANSWER KEY
+Test      A      B      Characters      No Spaces
+01        2      2          15              14
+02        3      2           9               7
+03        1      1           7               7
+04        2      1           5               4
+05        2      2           9               7
+06        2      2          10               9
+
+Characters counts UTF-16 units, including each line feed. The emoji
+takes two units. No Spaces excludes all whitespace. Neither rule
+reliably separates words in scripts written without spaces.
+
+ENTRY CHECK
+If a contest excludes titles, paste the body alone. A two-word
+title plus a three-word body reads as five words in a single field.
+Use the organizer's counting method for the final submission.
+
+TIME CHECK
+Divide the number of words by 225, multiply by 60 and round up.
+100 words take an estimated 27 seconds of silent reading.

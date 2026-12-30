@@ -1,0 +1,41 @@
+ONLINE TEXT TOOL    /    DEVELOPER WORKSHEET    /    DECEMBER 2026
+Test a JSON string round trip
+https://onlinetexttool.net/json-stringify-text/
+
+01   INPUT
+Copy just the two lines below with one line feed between them.
+Do not add a trailing line feed.
+
+Box "A"
+C:\labels
+
+02   ESCAPE
+Choose Escape / Stringify. Enable Wrap with outer quotes.
+
+"Box \"A\"\nC:\\labels"
+
+03   CHECK THE LENGTH
+The input has 17 characters. Escaping two quotes, one line feed
+and one backslash adds four characters. Outer quotes add two more.
+Expected total with quotes   23
+Expected total without them  21
+
+04   INSERT ONE VALUE
+With wrapping enabled, insert the output after the property name.
+
+{"label":"Box \"A\"\nC:\\labels"}
+
+Check the complete object at https://onlinetexttool.net/json-formatter/
+Only omit the outer quotes if the template supplies them.
+
+05   RESTORE
+Paste the quoted value from step 02 into Unescape / Unstringify.
+Alternatively use https://onlinetexttool.net/json-unstringifier/
+
+Expected result
+
+Box "A"
+C:\labels
+
+Check that there are two lines and a single backslash before labels.
+A literal backslash followed by n is different from a line feed.

@@ -1,9 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Copy } from 'lucide-react';
+import { ArrowRight, Copy, Download } from 'lucide-react';
 import { ToolMeta, TOOLS_REGISTRY } from '../data/toolsRegistry';
 import { TOOL_SEO_DETAILS, getRelatedTools } from '../data/toolSeoData';
 import { useApp } from '../context/AppContext';
+
+const WORKSHEETS = new Set([
+  'remove-line-breaks', 'sentence-case', 'online-sentence-counter', 'json-stringify-text',
+]);
 
 const CATEGORY_TIPS: Record<ToolMeta['category'], string> = {
   'Text Tools':
@@ -28,6 +32,13 @@ export const ToolSeoFooter: React.FC<{ tool: ToolMeta }> = ({ tool }) => {
           <div className="editorial-header">
             <h2 style={{ fontSize: '1.35rem', marginBottom: 8 }}>{seo.editorialRootHeading}</h2>
             <p className="editorial-lead">{seo.editorialSummary}</p>
+            {WORKSHEETS.has(tool.id) && (
+              <a className="action-btn" style={{ marginTop: 12 }}
+                href={`/references/${tool.id}.txt`} download>
+                <Download size={15} aria-hidden="true" />
+                Download worksheet (TXT)
+              </a>
+            )}
           </div>
 
           <div className="editorial-sections">
