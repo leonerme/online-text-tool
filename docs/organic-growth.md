@@ -1,6 +1,6 @@
 # Organic growth release checklist
 
-Updated 30 December 2026. Checked items refer to work on the review branches. Check production separately. Keep private performance reports outside the repository.
+Updated 31 December 2026. Checked items refer to work on the review branches. Check production separately. Keep private performance reports outside the repository.
 
 ## Before release
 
@@ -72,7 +72,16 @@ PRs #10–#14 merged on 30 December. Cloudflare deployed `681d19f` as Worker ver
 - [x] Provide four fixed UTF-8 text worksheets with answer keys on `references/worksheets`.
 - [x] Verify all four worksheet links on the canonical host. The decoded text matches the static files on `main`. Each link has a fixed path independent of the editor contents.
 - [x] Confirm that the extension guide links to the published Chrome Web Store listing.
-- [ ] After the UTF-8 fix ships, open the counting worksheet directly and check the dashes, emoji and Bangla. Chrome used Windows-1252 on the original file. The UTF-8 marker passed a local Chromium test.
+- [x] Verified the counting worksheet on production after PR #15. Worker `5cb35468` served `e8a55dc` at 100% traffic. Chrome detected UTF-8 and showed the original dashes, emoji and Bangla.
 - [ ] Confirm all four downloads save from the live pages. All four files opened directly and saved in local tests. The remote browser timed out waiting for download events.
 - [ ] Check the published extension guide against the installed extension on an allowed site using fictional text.
 - [ ] At four and eight weeks, compare new referring pages, engaged referrals and Web impressions separately for the four tools. Distinguish directory listings from independent references. Use aggregate data only.
+
+## Phase 2 · Resources and referral measurement · 31 December 2026
+
+- [x] Test the [PDF paragraph example](tutorials/pdf-line-breaks.md) with LF, CRLF, blank lines, whitespace, a split hyphen and a second pass.
+- [x] Check the [JSON request-size example](https://github.com/leonerme/online-text-tool/pull/16) against the serializer and inverse. Review and merge each tutorial independently.
+- [x] Review directory eligibility, collection rules and educational references. Keep listing drafts, target assessments and account metrics private. No third-party submissions or outreach.
+- [x] Record a starting snapshot of Search Console external links and GA4 referral sources. Classify the extension store separately.
+- [ ] For each new editorial link, open the source, check context and destination, and record the first observation. Deduplicate by referring domain. Exclude owned placements, submissions, directories and paid or exchanged links from earned totals.
+- [ ] Recheck 27 January and 24 February 2027. Compare complete windows, account for reporting delays and record removals. Count engaged referral sessions separately from links.
