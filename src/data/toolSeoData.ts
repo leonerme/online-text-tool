@@ -35,104 +35,64 @@ export interface ToolSeoDetail {
 
 export const FLAGSHIP_TOOL_SEO_DETAILS: Record<string, ToolSeoDetail> = {
   'sentence-case': {
-    seoTitle: 'Sentence Case Converter — Online Text Tool',
+    seoTitle: 'Sentence Case Converter and Capitalization Guide — Online Text Tool',
     metaDescription:
-      'Convert all-caps or messy drafts to clean sentence case on Online Text Tool. Keeps proper nouns, acronyms, and custom brand terms capitalized automatically.',
+      'Turn all caps into sentence case. Compare eight capitalization settings on the same heading, protect names with custom terms and check acronyms before publishing.',
     keywords: [
       'sentence case converter',
-      'convert to sentence case',
-      'sentence case tool',
+      'sentence case vs title case',
+      'capitalization examples',
       'fix caps lock text',
       'proper noun capitalization',
-      'online capitalization fixer',
     ],
     introCopy:
-      'Turn accidental all-caps paragraphs, lowercase notes, or inconsistently capitalized drafts into clean, readable prose in one click. Online Text Tool capitalizes sentence openings, line starts, and standalone "I" while preserving built-in proper nouns, acronyms, and your custom terms.',
-    editorialRootHeading: 'Complete Guide to Sentence Case Capitalization',
+      'Paste an all-caps draft or a mixed-case heading. Review the result beside the original and add any missing names in Settings.',
+    editorialRootHeading: 'Sentence case, title case and other capitalization styles',
     editorialSummary:
-      'Sentence case is the standard capitalization format used across books, articles, emails, user interfaces, and everyday business writing. Instead of retyping a block of text after leaving Caps Lock on or importing unformatted spreadsheet exports, you can normalize entire documents instantly inside your browser.',
+      'For a help article, you might write “How to reset a password”. A publication might prefer “How to Reset a Password”. The difference is easiest to see in small words like “to” and “a”. Your editor’s house style decides which version to publish.',
     sections: [
       {
-        heading: 'How to Convert Text to Sentence Case',
-        orderedSteps: [
-          'Paste or type your uppercase, lowercase, or mixed-case draft into the Input panel above.',
-          'Review the live Sentence Case Output pane, which updates instantaneously as you type.',
-          'Click the Settings icon on the toolbar if you want to toggle built-in proper-noun auto-correction or supply your own custom terms.',
-          'Use Copy to Clipboard, Download Text, or Share to export your formatted text.',
+        heading: 'Choose a style for the job',
+        bullets: [
+          { label: 'Sentence case', text: 'Use it for prose, instructions and many interface labels. Capitalize the first word and preserve names, acronyms and the pronoun I.' },
+          { label: 'Title case', text: 'Use it for headings that follow a publication style. Choose the requested style in Title Case Converter. Short connecting words often stay lowercase in the middle of a title.' },
+          { label: 'Capitalized case', text: 'Use it when every word needs an initial capital, including short words such as to and by. Review mixed-case brands afterward.' },
+          { label: 'Lowercase and uppercase', text: 'Use them for labels or consistent search keys. Keep the original if capitalization carries meaning, as it can in product codes and file paths.' },
         ],
       },
       {
-        heading: 'What Sentence Case Means in Standard Writing',
-        paragraphs: [
-          'In sentence case, only the first letter of each sentence and true proper nouns are capitalized. Every remaining common noun, verb, adjective, and preposition stays lowercase.',
-          'This convention gives long-form prose a calm visual rhythm. Readers scan sentence boundaries effortlessly without the visual noise caused by all-uppercase banners or Title Case applied to multi-sentence paragraphs.',
+        heading: 'Keep a name that the dictionary misses',
+        orderedSteps: [
+          'Try the heading “a guide to the API for iPhone by Nila” without the surrounding quotation marks. Start with proper-noun correction enabled and no custom terms.',
+          'Check the output against the source. The built-in dictionary recognizes API and iPhone. In this example it misses the author’s name.',
+          'Open Settings, keep Auto-correct proper nouns and abbreviations enabled and enter Nila on its own line under Your custom terms. Recheck the author credit. This setting applies to sentence case.',
         ],
         examples: [
-          {
-            before: 'WE OPENED OUR NEW LONDON OFFICE ON MONDAY WITH NASA ENGINEERS.',
-            after: 'We opened our new London office on Monday with NASA engineers.',
-            note: 'Sentence opener capitalized; London, Monday, and NASA preserved.',
-          },
-          {
-            before: "first line here. second line? i'm testing iphone and mycorp.",
-            after: "First line here. Second line? I'm testing iPhone and MyCorp.",
-            note: 'Standalone "i" becomes "I"; custom term MyCorp overrides default lowercase.',
-          },
+          { before: 'a guide to the API for iPhone by Nila', after: 'A guide to the API for iPhone by Nila', note: 'Sentence case with Nila in the custom dictionary.' },
+          { before: 'WE MET IN LONDON. DID I MISS NASA?', after: 'We met in London. Did I miss NASA?', note: 'Built-in correction restores London and NASA. The standalone pronoun I stays uppercase.' },
         ],
       },
       {
-        heading: 'How Automatic Capitalization Rules Work',
+        heading: 'Proofread the result before publication',
         paragraphs: [
-          'The Online Text Tool Sentence Case engine processes text in two deliberate passes. First, it converts the entire draft to lowercase and promotes the opening character of the text, the first letter following terminal punctuation (. ! ?), and the opening letter of every new line.',
-          'Second, it locates standalone occurrences of the English first-person pronoun "i" — including contractions such as "i\'m", "i\'ll", "i\'ve", and "i\'d" — and normalizes them to uppercase "I" without altering words like "in", "is", or "it".',
-        ],
-      },
-      {
-        heading: 'Built-in Proper Nouns, Acronyms & Custom Brand Terms',
-        paragraphs: [
-          'Blindly lowercasing every word after the first letter ruins dates, geographies, languages, and technical abbreviations. When "Auto-correct proper nouns and abbreviations" is checked in Settings, Online Text Tool preserves hundreds of well-known entries including days of the week, months, countries, major world cities, languages, tech brands, and acronyms like HTML, JSON, NATO, USA, and UK.',
-          'Every industry also relies on internal product names or specialized capitalization such as "iPhone", "macOS", or "MyCorp". Adding one term per line inside "Your custom terms" lets your exact casing override built-in rules whenever auto-correction is enabled.',
-        ],
-      },
-      {
-        heading: 'Sentence Case vs. Title Case vs. Capitalized Case',
-        paragraphs: [
-          'Writers often confuse these three modes when formatting headings, slides, and email subjects. Sentence case prioritizes natural reading flow for full sentences and modern UI labels. Title Case highlights publication headlines according to editorial style guides, while Capitalized Case forces an initial capital on every individual word regardless of part of speech.',
-        ],
-        bullets: [
-          { label: 'Sentence case', text: 'Capitalizes the first word, proper nouns, and standalone "I". Best for body paragraphs, FAQ answers, and conversational UI.' },
-          { label: 'Title Case', text: 'Capitalizes major words while keeping minor articles and short prepositions lowercase. Best for article titles and book covers.' },
-          { label: 'Capitalized Case', text: 'Capitalizes the first letter of every word. Helpful for tags, short labels, and directory names.' },
-        ],
-      },
-      {
-        heading: 'Common Use Cases: Caps Lock Recovery, OCR Cleanup & Data Imports',
-        paragraphs: [
-          'Beyond fixing accidental Caps Lock typing, Sentence Case is widely used to clean text extracted from PDFs, scanned images, legacy CRM exports, and ALL-CAPS legal or shipping records. Paired with the Whitespace Remover and Em Dash Remover, you can turn raw copied chunks into clean editorial copy in seconds.',
-        ],
-      },
-      {
-        heading: 'Edge Cases & Punctuation Boundaries',
-        paragraphs: [
-          'Rule-based sentence splitters identify sentence boundaries using periods, exclamation marks, question marks, and line breaks. Be aware that abbreviations containing trailing periods mid-sentence (such as "e.g." or "etc.") can trigger capitalization of the immediately following word — give abbreviations a quick proofread before publishing critical documents.',
-        ],
-      },
-      {
-        heading: 'Client-Side Privacy on Online Text Tool',
-        paragraphs: [
-          'Everything you paste into the Sentence Case Converter runs strictly inside your browser tab using JavaScript. Drafts are never uploaded to external servers, and your custom terms live only in your local browser storage.',
+          'The table shows the actual output for the same heading in each mode. For a publication that capitalizes major words, an editor could choose “A Guide to the API for iPhone by Nila”. Restore API and iPhone manually if the title converter changes them.',
+          'The converter starts a new sentence after a line break or a period, question mark or exclamation mark followed by whitespace. Check abbreviations like Dr. and remove accidental line breaks in copied PDFs before converting. Keep intentional line breaks between separate headings.',
+          'Inverse case flips each letter. It can repair text typed with Caps Lock reversed, but it cannot reconstruct which letters were originally capitals after a whole passage has been uppercased.',
         ],
       },
     ],
     referenceTable: {
-      caption: 'Capitalization Modes Compared on Online Text Tool',
-      headers: ['Mode', 'Example Output', 'Best Used For'],
+      caption: 'Eight settings for “a guide to the API for iPhone by Nila”',
+      headers: ['Setting', 'Tool output', 'Check before use'],
       rows: [
-        { cells: ['Sentence case', 'Quick tips for writing clean HTML in London.', 'Emails, articles, UI copy, paragraphs'] },
-        { cells: ['Title Case', 'Quick Tips for Writing Clean HTML in London', 'Blog headlines, book titles, headings'] },
-        { cells: ['Capitalized Case', 'Quick Tips For Writing Clean Html In London', 'Tags, menu labels, short lists'] },
-        { cells: ['lower case', 'quick tips for writing clean html in london.', 'Data normalization, case-insensitive input'] },
-        { cells: ['UPPER CASE', 'QUICK TIPS FOR WRITING CLEAN HTML IN LONDON.', 'Acronyms, warnings, banner headers'] },
+        { cells: ['Sentence case', 'A guide to the API for iPhone by nila', 'Check the author’s name.'] },
+        { cells: ['Sentence case with custom Nila', 'A guide to the API for iPhone by Nila', 'Review dictionary spellings.'] },
+        { cells: ['Title case (AP setting)', 'A Guide to the Api for Iphone by Nila', 'Restore the acronym and brand.'] },
+        { cells: ['Capitalized case', 'A Guide To The Api For Iphone By Nila', 'Every word starts with a capital.'] },
+        { cells: ['Lowercase', 'a guide to the api for iphone by nila', 'Names lose capitals.'] },
+        { cells: ['Uppercase', 'A GUIDE TO THE API FOR IPHONE BY NILA', 'Mixed-case spelling is lost.'] },
+        { cells: ['Inverse case', 'A GUIDE TO THE api FOR IpHONE BY nILA', 'Every letter changes case.'] },
+        { cells: ['Alternating case', 'A GuIdE To tHe aPi fOr iPhOnE By nIlA', 'Decorative text can be hard to read.'] },
       ],
     },
     faqs: [
@@ -155,11 +115,16 @@ export const FLAGSHIP_TOOL_SEO_DETAILS: Record<string, ToolSeoDetail> = {
     ],
     inlineLinks: [
       { label: 'Main Case Converter', to: '/' },
-      { label: 'Title Case Converter', to: '/title-case-converter/' },
+      { label: 'Title Case', to: '/title-case-converter/' },
+      { label: 'Capitalized Case', to: '/capitalized-case-converter/' },
+      { label: 'Lowercase', to: '/lowercase-converter/' },
+      { label: 'Uppercase', to: '/uppercase-converter/' },
+      { label: 'Inverse Case', to: '/inverse-case-converter/' },
+      { label: 'Remove Line Breaks', to: '/remove-line-breaks/' },
       { label: 'Whitespace Remover', to: '/whitespace-remover/' },
       { label: 'Online Sentence Counter', to: '/online-sentence-counter/' },
     ],
-    lastUpdated: 'November 2026',
+    lastUpdated: 'December 2026',
   },
 
   'title-case-converter': {
