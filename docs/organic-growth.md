@@ -35,7 +35,7 @@ Sources for review include [Google's traffic drop guide](https://developers.goog
 
 Research candidates include the [no-login web apps list](https://github.com/aviaryan/awesome-no-login-web-apps) and [online tools list](https://github.com/kgohil/awesome-online-tools). These are research leads only. Review their current rules, relevance and duplicate listings first. Do not automate submissions or send outreach. Avoid paid links, exchanges and bulk directory listings. Check new referring domains in Search Console and engaged referral visits in GA4 by destination. See [Google's link spam policy](https://developers.google.com/search/docs/essentials/spam-policies#link-spam).
 
-## Chrome listing draft
+## Chrome listing copy for future review
 
 **Name**  Online Text Tool
 
@@ -50,7 +50,8 @@ For example, select “summer reading list” and choose uppercase to get “SUM
 The extension processes selections on your device. Some editors require a clipboard operation. Read the [extension privacy policy](https://onlinetexttool.net/extension-privacy-policy/) for details about site access, clipboard handling and settings.
 
 - [ ] Reconcile every claim with the submitted version and permission disclosures. Prepare real screenshots of selection, conversion and settings using sample text. Avoid repeated keywords and unsupported compatibility claims. Check the [store listing guidance](https://developer.chrome.com/docs/webstore/best-listing).
-- [ ] Confirm publication, publisher identity, listing ID and the public store page before adding an install link. Track store-reported views and installs separately from outbound link clicks. Never count a click as an installation.
+- [x] Verified the [public listing](https://chromewebstore.google.com/detail/online-text-tool-%C2%B7-change/pgpfblogpbligaeklcdnogedlhmnjhla) on 30 December 2026. Version 1.7.0 links to onlinetexttool.net and the extension privacy policy.
+- [ ] Track store-reported views and installs separately from outbound link clicks. Never count a click as an installation.
 
 ## Monetization readiness
 

@@ -7,7 +7,7 @@ import {
   TOOL_CATEGORIES,
   ToolCategory,
 } from '../data/toolsRegistry';
-import { EXTENSION_PRIVACY_PATH, SITE_CONTACT_EMAIL } from '../config/site';
+import { CHROME_STORE_URL, EXTENSION_PRIVACY_PATH, SITE_CONTACT_EMAIL } from '../config/site';
 import { useApp } from '../context/AppContext';
 import { ActionToolbar } from '../components/ActionToolbar';
 import { ToolHeader } from '../components/ToolHeader';
@@ -270,8 +270,10 @@ export const ResourceInfoPage: React.FC<{ page: 'apps' | 'about' | 'privacy' | '
             </p>
             <h2>Using the Chrome extension</h2>
             <p>
-              If you already have Online Text Tool installed, select a few words in an editable field
-              on a site you allow. Right-click to choose a case conversion. Check the result before saving.
+              <a href={CHROME_STORE_URL} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline' }}>
+                View Online Text Tool in the Chrome Web Store
+              </a>. After installing it, select a few words in an editable field on a site you allow.
+              Right-click to choose a case conversion. Check the result before saving.
               For clipboard behavior and permissions, see the <Link to={EXTENSION_PRIVACY_PATH}>extension privacy policy</Link>.
               You can also use the <Link to="/">case converter</Link> without installing anything.
             </p>
