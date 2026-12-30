@@ -71,7 +71,7 @@ export const CodeFormatterTool: React.FC<CodeFormatterToolProps> = ({
     <div>
       <ToolHeader tool={tool} />
 
-      <div className="editor-shell">
+      <div className="editor-shell" data-nosnippet="">
         <div className="actions-row" style={{ marginBottom: 12 }}>
           <button
             type="button"
