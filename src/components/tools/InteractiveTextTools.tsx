@@ -15,35 +15,36 @@ import { ActionToolbar } from '../ActionToolbar';
 import { ToolHeader } from '../ToolHeader';
 
 // ==================== APA CITATION GENERATOR ====================
+function blankReference() {
+  return {
+    authors: [{ first: '', middle: '', last: '' }] as ApaAuthor[],
+    year: '', monthDay: '', title: '', sourceName: '', volume: '', issue: '', pages: '', doiOrUrl: '',
+  };
+}
+
+type Draft = ReturnType<typeof blankReference>;
+
 export const ApaCitationTool: React.FC<{ tool: ToolMeta }> = ({ tool }) => {
   const { copyText } = useApp();
   const [sourceType, setSourceType] = useState<ApaSourceType>('journal');
-  const [authors, setAuthors] = useState<ApaAuthor[]>([{ first: 'Jane', middle: 'A', last: 'Doe' }]);
-  const [year, setYear] = useState('2026');
-  const [monthDay, setMonthDay] = useState('');
-  const [title, setTitle] = useState('Advances in automated text formatting tools');
-  const [sourceName, setSourceName] = useState('Journal of Digital Writing');
-  const [volume, setVolume] = useState('14');
-  const [issue, setIssue] = useState('2');
-  const [pages, setPages] = useState('45-62');
-  const [doiOrUrl, setDoiOrUrl] = useState('10.1000/xyz123');
+  // Preserve edits when switching back, without sharing hidden fields or persisting drafts.
+  const [drafts, setDrafts] = useState<Partial<Record<ApaSourceType, Draft>>>({});
+  const draft = drafts[sourceType] ?? blankReference();
+  const { authors, year, monthDay, title, sourceName, volume, issue, pages, doiOrUrl } = draft;
 
-  const citation = useMemo(
-    () =>
-      generateApaCitation({
-        sourceType,
-        authors,
-        year,
-        monthDay,
-        title,
-        sourceName,
-        volume,
-        issue,
-        pages,
-        doiOrUrl,
-      }),
-    [sourceType, authors, year, monthDay, title, sourceName, volume, issue, pages, doiOrUrl]
-  );
+  function update(changes: Partial<Draft>) {
+    setDrafts(previous => ({
+      ...previous,
+      [sourceType]: { ...(previous[sourceType] ?? blankReference()), ...changes },
+    }));
+  }
+
+  function setAuthors(edit: (existing: ApaAuthor[]) => ApaAuthor[]) {
+    update({ authors: edit(authors) });
+  }
+
+  const citation = generateApaCitation({ sourceType, ...draft });
+  const hasTitle = Boolean(title.trim());
 
   const sourceLabel =
     sourceType === 'journal'
@@ -59,7 +60,7 @@ export const ApaCitationTool: React.FC<{ tool: ToolMeta }> = ({ tool }) => {
   return (
     <div>
       <ToolHeader tool={tool} />
-      <div className="editor-shell">
+      <div className="editor-shell" data-nosnippet="">
         <div className="field-group" style={{ maxWidth: 260, marginBottom: 14 }}>
           <label htmlFor="apa-type">Source Type</label>
           <select
@@ -76,6 +77,9 @@ export const ApaCitationTool: React.FC<{ tool: ToolMeta }> = ({ tool }) => {
           </select>
         </div>
 
+        <p style={{ marginBottom: 14 }}>
+          Each source type keeps a separate draft while this tool is open. Enter a title to preview the citation.
+        </p>
         <div style={{ marginBottom: 14 }}>
           <div className="pane-header" style={{ marginBottom: 8 }}>
             <span>Authors</span>
@@ -157,7 +161,7 @@ export const ApaCitationTool: React.FC<{ tool: ToolMeta }> = ({ tool }) => {
               id="apa-year"
               className="tool-input"
               value={year}
-              onChange={(e) => setYear(e.target.value)}
+              onChange={(e) => update({ year: e.target.value })}
             />
           </div>
           {(sourceType === 'website' || sourceType === 'video') && (
@@ -168,7 +172,7 @@ export const ApaCitationTool: React.FC<{ tool: ToolMeta }> = ({ tool }) => {
                 className="tool-input"
                 placeholder="November 26"
                 value={monthDay}
-                onChange={(e) => setMonthDay(e.target.value)}
+                onChange={(e) => update({ monthDay: e.target.value })}
               />
             </div>
           )}
@@ -178,7 +182,7 @@ export const ApaCitationTool: React.FC<{ tool: ToolMeta }> = ({ tool }) => {
               id="apa-title"
               className="tool-input"
               value={title}
-              onChange={(e) => setTitle(e.target.value)}
+              onChange={(e) => update({ title: e.target.value })}
             />
           </div>
           <div className="field-group">
@@ -187,7 +191,7 @@ export const ApaCitationTool: React.FC<{ tool: ToolMeta }> = ({ tool }) => {
               id="apa-src"
               className="tool-input"
               value={sourceName}
-              onChange={(e) => setSourceName(e.target.value)}
+              onChange={(e) => update({ sourceName: e.target.value })}
             />
           </div>
           {sourceType === 'journal' && (
@@ -198,7 +202,7 @@ export const ApaCitationTool: React.FC<{ tool: ToolMeta }> = ({ tool }) => {
                   id="apa-vol"
                   className="tool-input"
                   value={volume}
-                  onChange={(e) => setVolume(e.target.value)}
+                  onChange={(e) => update({ volume: e.target.value })}
                 />
               </div>
               <div className="field-group">
@@ -207,7 +211,7 @@ export const ApaCitationTool: React.FC<{ tool: ToolMeta }> = ({ tool }) => {
                   id="apa-issue"
                   className="tool-input"
                   value={issue}
-                  onChange={(e) => setIssue(e.target.value)}
+                  onChange={(e) => update({ issue: e.target.value })}
                 />
               </div>
               <div className="field-group">
@@ -216,7 +220,7 @@ export const ApaCitationTool: React.FC<{ tool: ToolMeta }> = ({ tool }) => {
                   id="apa-pages"
                   className="tool-input"
                   value={pages}
-                  onChange={(e) => setPages(e.target.value)}
+                  onChange={(e) => update({ pages: e.target.value })}
                 />
               </div>
             </>
@@ -227,70 +231,72 @@ export const ApaCitationTool: React.FC<{ tool: ToolMeta }> = ({ tool }) => {
               id="apa-doi"
               className="tool-input"
               value={doiOrUrl}
-              onChange={(e) => setDoiOrUrl(e.target.value)}
+              onChange={(e) => update({ doiOrUrl: e.target.value })}
             />
           </div>
         </div>
 
-        <div className="settings-panel" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
-          <div>
-            <div className="pane-header" style={{ marginBottom: 6 }}>
-              <span>Reference List Citation</span>
-              <button
-                type="button"
-                className="action-btn"
-                style={{ height: 30 }}
-                onClick={() => void copyText(citation.reference.replace(/\*/g, ''), 'Copied APA reference')}
+        {hasTitle && (
+          <div className="settings-panel" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
+            <div>
+              <div className="pane-header" style={{ marginBottom: 6 }}>
+                <span>Reference List Citation</span>
+                <button
+                  type="button"
+                  className="action-btn"
+                  style={{ height: 30 }}
+                  onClick={() => void copyText(citation.reference.replace(/\*/g, ''), 'Copied APA reference')}
+                >
+                  <Copy size={14} />
+                  <span>Copy</span>
+                </button>
+              </div>
+              <div
+                style={{
+                  padding: 12,
+                  background: 'var(--color-input-bg)',
+                  border: '1px solid var(--color-input-border)',
+                  borderRadius: 'var(--radius)',
+                  paddingLeft: 32,
+                  textIndent: -20,
+                }}
               >
-                <Copy size={14} />
-                <span>Copy</span>
-              </button>
+                {citation.reference.split(/(\*[^*]+\*)/g).map((seg, i) =>
+                  seg.startsWith('*') && seg.endsWith('*') ? (
+                    <em key={i}>{seg.slice(1, -1)}</em>
+                  ) : (
+                    <span key={i}>{seg}</span>
+                  )
+                )}
+              </div>
             </div>
-            <div
-              style={{
-                padding: 12,
-                background: 'var(--color-input-bg)',
-                border: '1px solid var(--color-input-border)',
-                borderRadius: 'var(--radius)',
-                paddingLeft: 32,
-                textIndent: -20,
-              }}
-            >
-              {citation.reference.split(/(\*[^*]+\*)/g).map((seg, i) =>
-                seg.startsWith('*') && seg.endsWith('*') ? (
-                  <em key={i}>{seg.slice(1, -1)}</em>
-                ) : (
-                  <span key={i}>{seg}</span>
-                )
-              )}
-            </div>
-          </div>
 
-          <div>
-            <div className="pane-header" style={{ marginBottom: 6 }}>
-              <span>In-Text Citation</span>
-              <button
-                type="button"
-                className="action-btn"
-                style={{ height: 30 }}
-                onClick={() => void copyText(citation.inText, 'Copied in-text citation')}
+            <div>
+              <div className="pane-header" style={{ marginBottom: 6 }}>
+                <span>In-Text Citation</span>
+                <button
+                  type="button"
+                  className="action-btn"
+                  style={{ height: 30 }}
+                  onClick={() => void copyText(citation.inText, 'Copied in-text citation')}
+                >
+                  <Copy size={14} />
+                  <span>Copy</span>
+                </button>
+              </div>
+              <div
+                style={{
+                  padding: 10,
+                  background: 'var(--color-input-bg)',
+                  border: '1px solid var(--color-input-border)',
+                  borderRadius: 'var(--radius)',
+                }}
               >
-                <Copy size={14} />
-                <span>Copy</span>
-              </button>
-            </div>
-            <div
-              style={{
-                padding: 10,
-                background: 'var(--color-input-bg)',
-                border: '1px solid var(--color-input-border)',
-                borderRadius: 'var(--radius)',
-              }}
-            >
-              {citation.inText}
+                {citation.inText}
+              </div>
             </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );
