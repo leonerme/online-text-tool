@@ -63,13 +63,16 @@ The extension processes selections on your device. Some editors require a clipbo
 
 ## Phase 1 reference materials · 30 December 2026
 
-Track the five review branches separately. Production checks remain open until the changes ship.
+PRs #10–#14 merged on 30 December. Cloudflare deployed `681d19f` as Worker version `7687cb4f` at 14:15 UTC (20:15 in Dhaka). The active version receives 100% of traffic.
 
 - [x] Prepare PDF reflow, spreadsheet and reversible JSON examples on `references/cleanup-json`.
 - [x] Compare whitespace counting with a letter-or-number rule on `references/word-count`.
 - [x] Compare eight capitalization settings with a manual editing example on `references/capitalization`.
 - [x] Explain extension access, shortcuts, clipboard behavior and support on `references/extension-guide`.
 - [x] Provide four fixed UTF-8 text worksheets with answer keys on `references/worksheets`.
-- [ ] After merge, record the production commit, Worker version and deployment time. Verify all four worksheet links on the canonical host. Compare their contents with the static files and check that no draft text is included.
+- [x] Verify all four worksheet links on the canonical host. The decoded text matches the static files on `main`. Each link has a fixed path independent of the editor contents.
+- [x] Confirm that the extension guide links to the published Chrome Web Store listing.
+- [ ] After the UTF-8 fix ships, open the counting worksheet directly and check the dashes, emoji and Bangla. Chrome used Windows-1252 on the original file. The UTF-8 marker passed a local Chromium test.
+- [ ] Confirm all four downloads save from the live pages. All four files opened directly and saved in local tests. The remote browser timed out waiting for download events.
 - [ ] Check the published extension guide against the installed extension on an allowed site using fictional text.
 - [ ] At four and eight weeks, compare new referring pages, engaged referrals and Web impressions separately for the four tools. Distinguish directory listings from independent references. Use aggregate data only.
