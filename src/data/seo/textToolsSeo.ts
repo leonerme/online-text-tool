@@ -1401,37 +1401,45 @@ export const TEXT_TOOLS_SEO: Record<string, ToolSeoDetail> = {
     keywords: ['remove line breaks', 'join lines online', 'merge lines into paragraph', 'strip newlines'],
     introCopy:
       'Fix awkward hard-wrapped lines copied from PDFs or narrow columns, keep double-newline paragraphs intact, or join items with commas, pipes, or custom delimiters.',
-    editorialRootHeading: 'Line Break Removal & Paragraph Reflow Guide',
+    editorialRootHeading: 'How to join wrapped lines and keep paragraphs',
     editorialSummary:
-      'Copying paragraphs out of PDF viewers, academic papers, or plain-text emails almost always inserts hard line breaks at the end of every visual line. Remove Line Breaks reflows wrapped prose cleanly or turns vertical lists into delimited single-line strings.',
+      'Look at the pasted text before choosing a mode. A line that wraps differently when you resize the window needs no repair. A break that stays in the same place may be a newline copied from a PDF, email or document.',
     sections: [
       {
-        heading: 'How to Remove or Replace Line Breaks',
+        heading: 'Copy two paragraphs from a PDF into Word',
         orderedSteps: [
-          'Paste your multi-line text into the Input box.',
-          'Choose Remove all line breaks to merge everything, or Keep paragraph breaks to preserve blank-line spacing between paragraphs.',
-          'Pick a Join With separator: Space, Nothing, Comma, Pipe (|), or Custom text.',
-          'Keep Trim lines enabled to prevent double spaces at line boundaries.',
-        ],
-      },
-      {
-        heading: 'Two Popular Modes: PDF Reflow vs. List Joining',
-        bullets: [
-          { label: 'PDF & Email Reflow', text: 'Select Keep paragraph breaks + Space to turn broken lines into smooth paragraphs without fusing separate sections together.' },
-          { label: 'SQL / CSV List Joining', text: 'Select Remove all line breaks + Comma (, ) or Pipe ( | ) to turn a vertical list of IDs into a single query-ready string.' },
+          'Paste a small excerpt into Input. Check for a blank line between paragraphs. Add one where a paragraph boundary is missing.',
+          'Choose Keep paragraph breaks, set Join With to Space and leave Trim lines on. The tool joins each paragraph separately and puts one blank line between them.',
+          'Read across the old line endings before you paste the result into Word. Keep real hyphens in names like Clip-On. If a PDF split a word across two lines, check the original before removing a hyphen.',
         ],
         examples: [
           {
-            before: 'Copy text from a PDF\nthat breaks mid-sentence.\n\nKeep second paragraph!',
-            after: 'Copy text from a PDF that breaks mid-sentence.\n\nKeep second paragraph!',
-            note: 'Keep paragraph breaks mode rejoins wrapped prose while sparing blank-line gaps.',
+            before: 'The Clip-On lamp\nfits a shelf.\n\nUse a dry\ncloth.',
+            after: 'The Clip-On lamp fits a shelf.\n\nUse a dry cloth.',
+            note: 'Keep paragraph breaks preserves the gap before the cleaning instructions.',
+          },
+          {
+            before: 'The Clip-On lamp\nfits a shelf.\n\nUse a dry\ncloth.',
+            after: 'The Clip-On lamp fits a shelf. Use a dry cloth.',
+            note: 'Remove all line breaks with Space turns the same excerpt into one paragraph.',
           },
         ],
       },
       {
-        heading: 'Follow-Up Cleanup for Scanned Documents',
+        heading: 'Join a single Excel column of product codes',
         paragraphs: [
-          'If PDF extracts also include trailing extra spaces inside lines, pipe outputs straight into Whitespace Remover — or use PDF to Markdown Converter for full heading extraction.',
+          'Copy just the cells in one column, without its heading. Choose Remove all line breaks. With Trim lines on, each line loses surrounding spaces and blank rows drop out. Repeated codes stay in order.',
+          'Choose Comma for a short list or Pipe if your codes already contain commas. For another separator, choose Custom and enter the exact text, including spaces. Nothing runs the values together.',
+        ],
+        examples: [
+          { before: 'BK-01\n\nRD-02\nBK-01', after: 'BK-01, RD-02, BK-01', note: 'Comma adds a space after each comma.' },
+          { before: 'BK-01\nRD-02', after: 'BK-01 | RD-02', note: 'Pipe separates the two codes.' },
+        ],
+      },
+      {
+        heading: 'When to keep the original rows',
+        paragraphs: [
+          'Keep a copy of the original if empty cells represent missing items. Joining lines cannot preserve a spreadsheet grid or quote fields for CSV. Use a CSV parser for records with embedded commas, quotes or line breaks.',
         ],
       },
     ],
@@ -1454,7 +1462,7 @@ export const TEXT_TOOLS_SEO: Record<string, ToolSeoDetail> = {
       { label: 'Plain Text Converter', to: '/plain-text-converter/' },
       { label: 'CSV to JSON Converter', to: '/csv-to-json/' },
     ],
-    lastUpdated: 'November 2026',
+    lastUpdated: 'December 2026',
   },
 
   'remove-text-formatting': {
