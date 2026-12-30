@@ -47,3 +47,14 @@ it('keeps built and client titles and descriptions in sync on resource pages', (
     vi.unstubAllGlobals();
   }
 });
+
+it('makes extension setup, permission checks and support available without scripts', () => {
+  expect(read('/').querySelector('main a[href="/apps/"]')).toBeTruthy();
+  const section = read('/apps/').querySelector('section[aria-labelledby="chrome-extension"]')!;
+  expect(section.querySelector('ol')?.textContent).toContain('SUMMER READING LIST');
+  expect(section.textContent).toContain('chrome://extensions/shortcuts');
+  expect(section.textContent).toContain('Copy After Conversion');
+  expect(section.querySelector('a[href="/extension-privacy-policy/"]')).toBeTruthy();
+  expect(section.querySelector('a[href="/"]')).toBeTruthy();
+  expect(section.querySelector('a[href^="mailto:"]')?.getAttribute('href')).toBe('mailto:' + SITE_CONTACT_EMAIL);
+});

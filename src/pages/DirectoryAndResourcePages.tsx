@@ -249,6 +249,46 @@ export const ResourceInfoPage: React.FC<{ page: 'apps' | 'about' | 'privacy' | '
         )}
         {page === 'apps' && (
           <section className="editorial-article" aria-labelledby="workflows">
+            <section className="editorial-block" aria-labelledby="chrome-extension">
+              <h2 id="chrome-extension">Using the Chrome extension</h2>
+              <p>
+                Edit selected text where you write. Open the{' '}
+                <a href={CHROME_STORE_URL} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline' }}>
+                  Online Text Tool listing in the Chrome Web Store
+                </a>{' '}
+                to review and install the extension. For a one-time edit, use the{' '}
+                <Link to="/">web case converter</Link> without installing anything.
+              </p>
+              <h3>Try a label before editing a document</h3>
+              <ol className="editorial-ol">
+                <li>On a site you allow, type <code>summer reading list</code> in an editable field. Select those three words.</li>
+                <li>Right-click the selection and choose uppercase. You can also use the floating toolbar when enabled.</li>
+                <li>Check that the selection reads <code>SUMMER READING LIST</code> and nearby text is unchanged. Review the result before saving.</li>
+              </ol>
+              <h3>Check site access and shortcuts</h3>
+              <p>
+                If the menu is missing, check that the extension has access to this site in Chrome’s extension settings.
+                Select the text again in an editable field. On permitted sites the extension can read a selection
+                to show counts before you choose a command.
+              </p>
+              <p>
+                To check any shortcuts registered with Chrome, open{' '}
+                <code style={{ overflowWrap: 'anywhere' }}>chrome://extensions/shortcuts</code> in Chrome.
+                Look for Online Text Tool and check the assigned keys. If no shortcut is listed or another
+                command uses the same keys, try the right-click menu.
+              </p>
+              <h3>Protect your clipboard</h3>
+              <p>
+                Some editors need a temporary copy and paste. If Chrome cannot restore a clipboard format,
+                cancel the edit to keep the previous contents. With <strong>Copy After Conversion</strong> on,
+                the result stays on your clipboard. A document service may also sync edits.
+                Read the <Link to={EXTENSION_PRIVACY_PATH}>extension privacy policy</Link> for details.
+              </p>
+              <p>
+                Need help? Email <a href={`mailto:${SITE_CONTACT_EMAIL}`}>{SITE_CONTACT_EMAIL}</a> with
+                the browser version, command and a made-up example. Leave out private text and clipboard contents.
+              </p>
+            </section>
             <h2 id="workflows">Three ways to check your work</h2>
             <h3>Reconcile two spreadsheet columns</h3>
             <p>
@@ -267,15 +307,6 @@ export const ResourceInfoPage: React.FC<{ page: 'apps' | 'about' | 'privacy' | '
               Open a copy in the <Link to="/xml-formatter/">XML Formatter</Link> to check tag nesting.
               Use <Link to="/text-compare/">Text Compare</Link> to review any changes in values or spaces
               before replacing the original.
-            </p>
-            <h2>Using the Chrome extension</h2>
-            <p>
-              <a href={CHROME_STORE_URL} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline' }}>
-                View Online Text Tool in the Chrome Web Store
-              </a>. After installing it, select a few words in an editable field on a site you allow.
-              Right-click to choose a case conversion. Check the result before saving.
-              For clipboard behavior and permissions, see the <Link to={EXTENSION_PRIVACY_PATH}>extension privacy policy</Link>.
-              You can also use the <Link to="/">case converter</Link> without installing anything.
             </p>
             <h2>Workspace shortcuts</h2>
           </section>
