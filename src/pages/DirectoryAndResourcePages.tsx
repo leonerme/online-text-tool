@@ -196,7 +196,7 @@ export const ResourceInfoPage: React.FC<{ page: 'apps' | 'about' | 'privacy' | '
   const content: Record<typeof page, { title: string; desc: string; body: string[] }> = {
     apps: {
       title: 'Workspace Guide & Keyboard Shortcuts',
-      desc: 'Tips for getting the most out of Online Text Tool across desktop and mobile browsers.',
+      desc: 'Compare spreadsheet columns, check an APA reference and review XML changes. Learn the workspace shortcuts and how to use the Chrome extension.',
       body: [
         `Online Text Tool runs all ${TOOLS_REGISTRY.length} utilities directly in modern browsers with no sign-up or installation required.`,
         'Press Ctrl+K (or Cmd+K on macOS) from any page to open the instant tool launcher and search by tool name or capability.',
@@ -209,22 +209,22 @@ export const ResourceInfoPage: React.FC<{ page: 'apps' | 'about' | 'privacy' | '
       body: [
         'Online Text Tool (onlinetexttool.net) brings everyday writing cleanup, developer formatters, data converters, Unicode typography, and cryptographically random generators together in one fast web workspace.',
         'Key capabilities include Sentence Case with customizable proper-noun rules, 8 Title Case editorial style guides (AP, APA, Chicago, MLA, AMA, NYT, Wikipedia, Bluebook), 65+ Unicode font styles, Prettier-backed code formatters, SVG/PNG QR Code and Word Cloud builders, side-by-side text diffing, and client-side PDF/DOCX/OCR extraction.',
-        `Questions, bug reports, or tool requests? Reach us at ${SITE_CONTACT_EMAIL}.`,
+        'For a bug report, include the tool name, browser, expected result and a made-up example. Leave personal details and private files out of your report.',
       ],
     },
     privacy: {
-      title: 'Privacy Policy — Online Text Tool',
+      title: 'Privacy Policy',
       desc: 'How Online Text Tool (onlinetexttool.net) handles text inputs, file conversions, and browser preferences.',
       body: [
         'Online Text Tool (onlinetexttool.net) performs text transformations, code formatting, password and UUID generation, diffing, QR rendering, and PDF/DOCX conversion locally inside your browser memory.',
         'We do not store, log, or transmit your pasted text inputs to backend servers. Optional preferences — including Dark/Light theme, selected interface language, favorite Unicode font IDs, custom Sentence Case terms, and Online Notepad drafts — are saved strictly in your browser localStorage and can be cleared anytime.',
-        'We use Google Analytics (GA4) to measure aggregate traffic and page visits; the text you paste, generate, or convert inside tools is never transmitted to analytics.',
+        'We use Google Analytics 4 to measure visits and actions such as converting, copying and downloading. Our tool events identify the tool page and, for case conversion, the selected mode. They exclude your input, results, clipboard contents and files.',
         'When using Image to Text OCR, compressed Tesseract language model files are fetched on demand in your browser; your images themselves remain strictly on-device.',
         `For privacy inquiries regarding onlinetexttool.net, contact ${SITE_CONTACT_EMAIL}.`,
       ],
     },
     terms: {
-      title: 'Terms of Service — Online Text Tool',
+      title: 'Terms of Service',
       desc: 'Guidelines for using Online Text Tool utilities on onlinetexttool.net.',
       body: [
         'All utilities on Online Text Tool (onlinetexttool.net) are provided free of charge and as-is for personal, educational, and commercial workflows.',
@@ -247,11 +247,47 @@ export const ResourceInfoPage: React.FC<{ page: 'apps' | 'about' | 'privacy' | '
             </Link>.
           </p>
         )}
+        {page === 'apps' && (
+          <section className="editorial-article" aria-labelledby="workflows">
+            <h2 id="workflows">Three ways to check your work</h2>
+            <h3>Reconcile two spreadsheet columns</h3>
+            <p>
+              Copy an order column and a delivery column into <Link to="/compare-two-lists/">Compare Two Lists</Link>.
+              Read Only in List A for missing items. If you need to count repeated SKUs, keep the
+              original rows and check quantities in your spreadsheet before removing duplicates.
+            </p>
+            <h3>Check a reference before submitting a paper</h3>
+            <p>
+              Use the <Link to="/apa-citation-generator/">APA Citation Generator</Link> for a first draft.
+              Compare names and dates with the publication, then check title capitalization in
+              the <Link to="/sentence-case/">Sentence Case Converter</Link>. Review proper names yourself.
+            </p>
+            <h3>Find an edit in a product feed</h3>
+            <p>
+              Open a copy in the <Link to="/xml-formatter/">XML Formatter</Link> to check tag nesting.
+              Use <Link to="/text-compare/">Text Compare</Link> to review any changes in values or spaces
+              before replacing the original.
+            </p>
+            <h2>Using the Chrome extension</h2>
+            <p>
+              If you already have Online Text Tool installed, select a few words in an editable field
+              on a site you allow. Right-click to choose a case conversion. Check the result before saving.
+              For clipboard behavior and permissions, see the <Link to={EXTENSION_PRIVACY_PATH}>extension privacy policy</Link>.
+              You can also use the <Link to="/">case converter</Link> without installing anything.
+            </p>
+            <h2>Workspace shortcuts</h2>
+          </section>
+        )}
         {info.body.map((p, i) => (
           <p key={i} style={{ marginTop: i === 0 ? 0 : 12 }}>
             {p}
           </p>
         ))}
+        {page === 'about' && (
+          <p style={{ marginTop: 12 }}>
+            Questions or corrections? <a href={`mailto:${SITE_CONTACT_EMAIL}`}>{SITE_CONTACT_EMAIL}</a>
+          </p>
+        )}
         <div
           style={{
             display: 'flex',

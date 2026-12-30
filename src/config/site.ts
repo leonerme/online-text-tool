@@ -52,7 +52,7 @@ export const CORE_SITE_ROUTES: Array<{
   {
     path: '/apps/',
     title: 'Workspace Guide & Keyboard Shortcuts — Online Text Tool',
-    description: 'Tips for getting the most out of Online Text Tool across desktop and mobile browsers.',
+    description: 'Compare spreadsheet columns, check an APA reference and review XML changes. Learn the workspace shortcuts and how to use the Chrome extension.',
     priority: '0.5',
     changefreq: 'monthly',
   },
