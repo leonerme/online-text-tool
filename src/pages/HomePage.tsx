@@ -11,7 +11,7 @@ import {
   convertTitleCase,
   convertUpperCase,
 } from '../utils/caseConverters';
-import { SITE_DEFAULT_TITLE, SITE_DEFAULT_DESCRIPTION } from '../config/site';
+import { CHROME_STORE_URL, SITE_DEFAULT_TITLE, SITE_DEFAULT_DESCRIPTION } from '../config/site';
 import { usePageMeta } from '../utils/documentMeta';
 import { trackToolEvent } from '../utils/analytics';
 import { TOOLS_REGISTRY, TOOL_CATEGORIES } from '../data/toolsRegistry';
@@ -367,6 +367,11 @@ export const HomePage: React.FC = () => {
               {cat}
             </Link>
           ))}
+          <a href={CHROME_STORE_URL} target="_blank" rel="noopener noreferrer"
+            className="action-btn" style={{ height: 32, fontSize: '0.83rem' }}>
+            View Chrome extension
+            <ArrowRight size={13} />
+          </a>
           <Link to="/online-notepad/" className="action-btn" style={{ height: 32, fontSize: '0.83rem' }}>
             Online Notepad
           </Link>

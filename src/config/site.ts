@@ -8,6 +8,8 @@ export const SITE_DEFAULT_DESCRIPTION =
   'Switch between uppercase, lowercase, sentence case, title case and three other styles. Check word and character counts, then copy or download your text.';
 export const SITE_OG_IMAGE = `${SITE_ORIGIN}/og-image.png`;
 export const SITE_CONTACT_EMAIL = 'support@onlinetexttool.net';
+export const CHROME_STORE_URL =
+  'https://chromewebstore.google.com/detail/online-text-tool-%C2%B7-change/pgpfblogpbligaeklcdnogedlhmnjhla';
 export const EXTENSION_PRIVACY_PATH = '/extension-privacy-policy/';
 export const EXTENSION_PRIVACY_TITLE = 'Chrome Extension Privacy Policy';
 export const EXTENSION_PRIVACY_DESCRIPTION =

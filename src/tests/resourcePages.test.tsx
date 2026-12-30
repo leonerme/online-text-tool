@@ -9,13 +9,23 @@ import { renderRouteHtml } from '../entry-server';
 
 const read = (path: string) => new DOMParser().parseFromString(renderRouteHtml(path).appHtml, 'text/html');
 
-it('includes practical workflows and an extension policy without an unverified install link', () => {
+it('includes practical workflows and an extension privacy policy', () => {
   const doc = read('/apps/');
   for (const slug of ['compare-two-lists', 'apa-citation-generator', 'xml-formatter', 'extension-privacy-policy']) {
     expect(doc.querySelector('main section a[href="/' + slug + '/"]')).toBeTruthy();
   }
-  expect(doc.querySelector('a[href*="chromewebstore"]')).toBeNull();
   expect(read('/about/').querySelector('main a[href^="mailto:"]')?.getAttribute('href')).toBe('mailto:' + SITE_CONTACT_EMAIL);
+});
+
+it.each(['/', '/apps/'])('links to the verified extension without sharing inputs on %s', path => {
+  const links = read(path).querySelectorAll<HTMLAnchorElement>('main a[href*="chromewebstore"]');
+  expect(links).toHaveLength(1);
+  const [link] = links;
+  expect(link.href).toBe('https://chromewebstore.google.com/detail/online-text-tool-%C2%B7-change/pgpfblogpbligaeklcdnogedlhmnjhla');
+  expect(link.target).toBe('_blank');
+  expect(link.relList.contains('noreferrer')).toBe(true);
+  expect(link.relList.contains('noopener')).toBe(true);
+  expect(link.closest('.editor-shell textarea, form')).toBeNull();
 });
 
 it('keeps built and client titles and descriptions in sync on resource pages', () => {
